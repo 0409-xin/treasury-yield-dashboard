@@ -7,51 +7,249 @@
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <script src="data/data.js"></script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: "Microsoft YaHei", "SimHei", sans-serif; background: #f4f7fb; color: #222; }
-  header { background: #0d47a1; color: #fff; padding: 20px 32px; }
-  header h1 { font-size: 22px; font-weight: 600; }
-  header p { font-size: 13px; opacity: .85; margin-top: 4px; }
-  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
-  .cards { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-  .card { flex: 1; min-width: 200px; background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(13,71,161,.08); }
-  .card .label { font-size: 12px; color: #666; }
-  .card .value { font-size: 26px; font-weight: 700; color: #0d47a1; margin-top: 4px; }
-  .card .sub { font-size: 12px; color: #999; margin-top: 4px; }
-  .panel { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(13,71,161,.08); margin-bottom: 18px; }
-  .panel h2 { font-size: 15px; color: #0d47a1; margin-bottom: 10px; }
-  .chart { width: 100%; height: 360px; }
-  footer { text-align: center; font-size: 12px; color: #999; padding: 14px; line-height: 1.8; }
-  .pos { color: #c62828; } .neg { color: #2e7d32; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","SimHei",sans-serif; background:#f4f7fb; color:#222; }
+  header { background:#0d47a1; color:#fff; padding:18px 32px 0; }
+  header h1 { font-size:21px; font-weight:600; }
+  header p { font-size:12.5px; opacity:.85; margin:4px 0 12px; }
+  nav { display:flex; gap:4px; flex-wrap:wrap; }
+  nav button { border:none; background:rgba(255,255,255,.14); color:#fff; font-size:14px; padding:9px 22px; cursor:pointer; border-radius:8px 8px 0 0; font-family:inherit; }
+  nav button.active { background:#f4f7fb; color:#0d47a1; font-weight:700; }
+  .container { max-width:1100px; margin:0 auto; padding:20px; }
+  .tabpane { display:none; }
+  .tabpane.active { display:block; }
+  .cards { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+  .card { flex:1; min-width:200px; background:#fff; border-radius:10px; padding:16px 18px; box-shadow:0 1px 4px rgba(13,71,161,.08); }
+  .card .label { font-size:12px; color:#666; }
+  .card .value { font-size:26px; font-weight:700; color:#0d47a1; margin-top:4px; }
+  .card .sub { font-size:12px; color:#999; margin-top:4px; }
+  .panel { background:#fff; border-radius:10px; padding:18px; box-shadow:0 1px 4px rgba(13,71,161,.08); margin-bottom:18px; }
+  .panel h2 { font-size:15px; color:#0d47a1; margin-bottom:10px; }
+  .chart { width:100%; height:360px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:8px 0; }
+  th { background:#e8eef7; color:#0d47a1; padding:7px 9px; border:1px solid #c3d3e8; text-align:left; }
+  td { padding:7px 9px; border:1px solid #c3d3e8; vertical-align:top; }
+  code { background:#eef3fa; color:#0d47a1; padding:1px 6px; border-radius:3px; font-size:12.5px; }
+  pre { background:#0d2137; color:#d7e5f5; padding:14px; border-radius:8px; font-size:12.5px; overflow-x:auto; margin:8px 0; line-height:1.7; }
+  ul, ol { padding-left:22px; font-size:13.5px; line-height:1.9; }
+  p { font-size:13.5px; line-height:1.9; margin:6px 0; }
+  .note { background:#fff8e1; border-left:4px solid #ffb300; padding:10px 14px; font-size:13px; margin:10px 0; border-radius:0 6px 6px 0; }
+  h3.sec { font-size:14px; color:#1565c0; margin:14px 0 6px; }
+  footer { text-align:center; font-size:12px; color:#999; padding:14px; line-height:1.8; }
+  .pos { color:#c62828; } .neg { color:#2e7d32; }
+  .badge { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; background:#e8f5e9; color:#2e7d32; margin-left:6px; }
+  .badge.fail { background:#ffebee; color:#c62828; }
+  a { color:#1565c0; text-decoration:none; }
 </style>
 </head>
 <body>
 <header>
   <h1>中国国债收益率曲线看板</h1>
-  <p>数据来源：中债国债收益率曲线（CMT）· AkShare · 仅供学习研究，不构成投资建议</p>
+  <p>数据来源：东方财富公开接口（中债国债收益率曲线 CMT 口径）· 零依赖可复现 · 仅供学习研究，不构成投资建议</p>
+  <nav>
+    <button data-tab="code" onclick="switchTab('code')">代码</button>
+    <button data-tab="readme" onclick="switchTab('readme')">README</button>
+    <button data-tab="data" class="active" onclick="switchTab('data')">数据</button>
+    <button data-tab="links" onclick="switchTab('links')">链接</button>
+    <button data-tab="evidence" onclick="switchTab('evidence')">证据包</button>
+  </nav>
 </header>
+
 <div class="container">
+
+<!-- ======== 代码 ======== -->
+<section class="tabpane" id="tab-code">
+  <div class="panel">
+    <h2>项目结构与运行方式</h2>
+<pre>treasury-yield-dashboard/
+├── index.html                  # 本站（看板 + 代码/README/数据/链接/证据包五个标签页）
+├── evidence.html               # 过程证据页（独立完整版）
+├── scripts/fetch_data.py       # 数据抓取脚本（零第三方依赖，仅 Python 标准库）
+├── data/china_treasury_yields.csv  # 数据集（utf-8-sig，Excel 可直接打开）
+├── data/data.js                # 看板数据源
+├── docs/benchmark.md           # 行业对标材料
+├── docs/weekly-log.md          # 项目周报（预测—验证记录）
+├── docs/process-evidence.md    # 过程证据说明
+├── docs/submission-links.md    # 期中提交清单四项汇总
+├── CHANGELOG.md                # 版本日志
+└── README.md</pre>
+    <p>复现命令（clone 后无需安装任何包）：</p>
+<pre>python scripts/fetch_data.py     # 抓取最新数据，写入 data/
+python -m http.server 8000       # 本地起服务 → http://localhost:8000</pre>
+  </div>
+  <div class="panel">
+    <h2>核心代码：抓取与字段映射（scripts/fetch_data.py）</h2>
+<pre># 东方财富公开接口 → 期限字段映射（中债 CMT 口径）
+FIELDS = {"EMM00588704": "1Y", "EMM00166462": "2Y",
+          "EMM00166466": "5Y", "EMM00166469": "10Y"}
+
+# 分页抓取 + 数据清洗（剔除 1Y/10Y 缺失行）+ 自动计算利差
+rec["10Y-1Y利差(bp)"] = round((rec["10Y"] - rec["1Y"]) * 100, 1)</pre>
+  </div>
+  <div class="panel">
+    <h2>Git 提交记录（过程证据）</h2>
+    <table>
+      <tr><th>提交</th><th>变更</th><th>原因</th></tr>
+      <tr><td>de2c9b6</td><td>初始化仓库：README、依赖清单</td><td>立项，锚定课程知识点</td></tr>
+      <tr><td>962ee61</td><td>抓取脚本 v1（AkShare 方案）</td><td>首次技术路线</td></tr>
+      <tr><td>c8766dc</td><td>看板 v1：曲线 + 利差 + 快照卡片</td><td>形成可访问原型</td></tr>
+      <tr><td>d9fbfef</td><td>数据首次入库（9375 条原始记录）</td><td>留存原始输入证据</td></tr>
+      <tr><td>5dbd029</td><td>对标材料、周报、版本日志、提交清单</td><td>补齐任务书证据</td></tr>
+      <tr><td>d6685fc</td><td>证据包 + 数据清洗（9375→6197）</td><td>空值污染分位数；AkShare 不可行</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ======== README ======== -->
+<section class="tabpane" id="tab-readme">
+  <div class="panel">
+    <h2>中国国债收益率曲线看板（China Treasury Yield Curve Dashboard）</h2>
+    <p>一个面向学生与初学者的中国国债收益率曲线可视化看板：展示 1Y/2Y/5Y/10Y 关键期限收益率、期限结构曲线与 10Y-1Y 利差（含历史分位数）。</p>
+    <h3 class="sec">快速开始</h3>
+<pre>python scripts/fetch_data.py   # 抓取最新数据（零依赖，仅标准库），写入 data/
+# 用浏览器直接打开 index.html 即可（数据经 data.js 加载），或：
+#   python -m http.server 8000  →  http://localhost:8000</pre>
+    <h3 class="sec">数据说明</h3>
+    <ul>
+      <li>数据来源：东方财富公开数据接口（RPTA_WEB_TREASURYYIELD），字段口径为中债国债收益率曲线（CMT）；最终权威口径以中国债券信息网官网为准。</li>
+      <li>字段：日期、1Y、2Y、5Y、10Y（单位 %）、10Y-1Y利差（单位 bp）；有效样本 2002-01-04 至今 6197 个交易日。</li>
+      <li>技术说明：抓取脚本仅用 Python 标准库（urllib），零第三方依赖。30Y 期限数据源待接入（v0.2 计划）。</li>
+      <li>使用边界：数据仅用于学习与研究，不构成投资建议。</li>
+    </ul>
+    <h3 class="sec">课程知识点依据</h3>
+    <p>《金融市场与金融机构》（第十版）第四章（债券供求与利率决定、费雪效应）、第五章（利率的期限结构）、第一章 1.5 节（长短端利率数据实操）。</p>
+    <h3 class="sec">文档索引</h3>
+    <ul>
+      <li>行业对标与差距分析：<code>docs/benchmark.md</code></li>
+      <li>项目周报（预测—验证）：<code>docs/weekly-log.md</code></li>
+      <li>过程证据说明：<code>docs/process-evidence.md</code> / 独立页面 <code>evidence.html</code></li>
+      <li>期中提交清单汇总：<code>docs/submission-links.md</code></li>
+      <li>版本日志：<code>CHANGELOG.md</code>（当前 v0.1.1）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======== 数据 ======== -->
+<section class="tabpane active" id="tab-data">
   <div class="cards">
     <div class="card"><div class="label">最新日期</div><div class="value" id="c-date">—</div><div class="sub">数据更新日</div></div>
     <div class="card"><div class="label">10 年期收益率</div><div class="value" id="c-10y">—</div><div class="sub" id="c-10y-chg">较上一交易日</div></div>
     <div class="card"><div class="label">10Y − 1Y 利差</div><div class="value" id="c-spread">—</div><div class="sub">单位：bp</div></div>
-    <div class="card"><div class="label">利差历史分位</div><div class="value" id="c-pct">—</div><div class="sub">2024 年以来</div></div>
+    <div class="card"><div class="label">利差历史分位</div><div class="value" id="c-pct">—</div><div class="sub">2002 年以来</div></div>
   </div>
   <div class="panel"><h2>期限结构曲线（近 60 个交易日）</h2><div id="chart-curve" class="chart"></div></div>
   <div class="panel"><h2>10Y − 1Y 利差走势（bp）</h2><div id="chart-spread" class="chart"></div></div>
+  <div class="panel">
+    <h2>数据集概览</h2>
+    <table>
+      <tr><th>指标</th><th>数值</th></tr>
+      <tr><td>有效样本</td><td id="d-rows">—</td></tr>
+      <tr><td>样本区间</td><td id="d-range">—</td></tr>
+      <tr><td>利差统计（均值 / 最小 / 最大）</td><td id="d-spread-stat">—</td></tr>
+      <tr><td>10Y 统计（均值 / 最小 / 最大）</td><td id="d-10y-stat">—</td></tr>
+      <tr><td>下载</td><td><a href="data/china_treasury_yields.csv" download>china_treasury_yields.csv（utf-8-sig，Excel 可直接打开）</a></td></tr>
+    </table>
+    <div class="note">口径说明：早期样本（2002–2005）利差波动极大（最大 650.8bp），对均值影响较大，故以<b>分位数</b>而非均值作为主指标。</div>
+  </div>
+</section>
+
+<!-- ======== 链接 ======== -->
+<section class="tabpane" id="tab-links">
+  <div class="panel">
+    <h2>项目访问路径（期中提交清单第 1 项）</h2>
+    <table>
+      <tr><th>项目</th><th>路径</th></tr>
+      <tr><td>代码仓库（本地）</td><td><code>treasury-yield-dashboard/</code>（git 初始化，多次功能粒度提交）</td></tr>
+      <tr><td>代码仓库（GitHub，部署后填写）</td><td><code>https://github.com/&lt;用户名&gt;/treasury-yield-dashboard</code></td></tr>
+      <tr><td>在线看板（GitHub Pages，部署后填写）</td><td><code>https://&lt;用户名&gt;.github.io/treasury-yield-dashboard/</code></td></tr>
+      <tr><td>数据集</td><td><a href="data/china_treasury_yields.csv" download>data/china_treasury_yields.csv</a></td></tr>
+      <tr><td>过程证据页</td><td><a href="evidence.html">evidence.html</a>（本站"证据包"标签页）</td></tr>
+      <tr><td>过程文档</td><td>weekly-log.md · process-evidence.md · benchmark.md · CHANGELOG.md</td></tr>
+    </table>
+    <h3 class="sec">GitHub Pages 开启步骤（操作说明）</h3>
+    <ol>
+      <li>在 GitHub 新建公开仓库 <code>treasury-yield-dashboard</code></li>
+      <li><code>git remote add origin &lt;仓库地址&gt; &amp;&amp; git push -u origin main</code></li>
+      <li>Settings → Pages → Source 选 <code>main</code> 分支根目录 → Save</li>
+      <li>约 1 分钟后访问 Pages 地址，即为公开在线看板</li>
+    </ol>
+    <h3 class="sec">行业对标对象链接</h3>
+    <table>
+      <tr><th>对标对象</th><th>链接</th><th>关键差距</th></tr>
+      <tr><td>中国债券信息网（中债估值）</td><td><a href="https://yield.chinabond.com.cn" target="_blank">yield.chinabond.com.cn</a></td><td>数据广度与官方权威性</td></tr>
+      <tr><td>英为财情</td><td><a href="https://cn.investing.com" target="_blank">cn.investing.com</a></td><td>历史回溯长度、多市场对比</td></tr>
+      <tr><td>中金固收研究</td><td><a href="https://research.cicc.com" target="_blank">research.cicc.com</a></td><td>政策解读与一线信息</td></tr>
+      <tr><td>集思录</td><td><a href="https://www.jisilu.cn" target="_blank">www.jisilu.cn</a></td><td>工具化程度（轮动信号、预警）</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ======== 证据包 ======== -->
+<section class="tabpane" id="tab-evidence">
+  <div class="panel">
+    <h2>过程证据包（对应任务书"三、项目真实性与期末展示要求"）</h2>
+    <p>完整版见独立页面 <a href="evidence.html">evidence.html</a> 与文档 <code>docs/process-evidence.md</code>。以下为核心摘要。</p>
+    <h3 class="sec">① 课程知识点依据（E1-1 ~ E1-5）</h3>
+    <table>
+      <tr><th>编号</th><th>知识点（章/节）</th><th>落地方式</th></tr>
+      <tr><td>E1-1</td><td>第四章第一节 资产需求理论</td><td>解释 10Y 变动方向</td></tr>
+      <tr><td>E1-2</td><td>第四章第二节 债券市场供求</td><td>解释政府债供给对长端压力</td></tr>
+      <tr><td>E1-3</td><td>第四章第三节 费雪效应</td><td>v0.3 引入 CPI 做联动检验</td></tr>
+      <tr><td>E1-4</td><td>第五章第三节 期限结构三理论</td><td>利差作为曲线形态代理变量</td></tr>
+      <tr><td>E1-5</td><td>第一章 1.5 节数据实操</td><td>自动化为日更脚本并扩展 2Y/5Y</td></tr>
+    </table>
+    <h3 class="sec">② Skill 与工具使用记录（含失败）</h3>
+    <ul>
+      <li>课件解析（python-pptx / python-docx）<span class="badge">成功</span></li>
+      <li>期中方案 Word 文档编排管线（封面/目录/页码，预检与出门校验全通过）<span class="badge">成功</span></li>
+      <li>AkShare 抓取方案：依赖两次安装超时（累计 >25 分钟）<span class="badge fail">失败</span></li>
+      <li>替代：Python 标准库直连东方财富接口（中债 CMT 口径）<span class="badge">成功</span></li>
+      <li>ECharts 5.5 前端可视化<span class="badge">成功</span></li>
+    </ul>
+    <div class="note"><b>Skill 无法替代的个人判断：</b>期限口径选择、缺失值与异常值处理规则、预测方向的给出与证伪责任。</div>
+    <h3 class="sec">③ 关键输入与输出</h3>
+    <ul>
+      <li>输入：接口 <code>RPTA_WEB_TREASURYYIELD</code>（19 页 / 9375 条原始记录）</li>
+      <li>输出：6197 个有效交易日（2002-01-04 起）；利差当前 80.0bp（分位 18.2%）；产物 CSV + data.js + 看板</li>
+      <li>复现命令：<code>python scripts/fetch_data.py</code></li>
+    </ul>
+    <h3 class="sec">④ 版本修改说明</h3>
+    <p>见"代码"标签页的 Git 提交记录表；完整"改了什么、为什么改"见 <code>CHANGELOG.md</code> 与 <code>docs/process-evidence.md</code>。</p>
+    <h3 class="sec">⑤ 项目链接</h3>
+    <p>见"链接"标签页。</p>
+    <h3 class="sec">⑥ 行业对标材料</h3>
+    <p>4 个对标对象 + 5 维度差距诊断表，见"链接"标签页与 <code>docs/benchmark.md</code>。</p>
+    <h3 class="sec">⑦ 真实性与可证伪声明</h3>
+    <ol>
+      <li>可能推翻当前判断的证据：货币政策超预期转向 → 利差快速走阔，"曲线偏平坦将持续"失效；中债 CMT 口径修订 → 分位数需重算。</li>
+      <li>结论边界：分位数依赖 2002 年以来样本；早期利差波动极大，故以分位数而非均值为主指标。</li>
+      <li>尚未完成、如实披露：GitHub 推送与 Pages 部署待本人账号完成；30Y 未接入；预测仅 1 次记录，验证闭环未形成。</li>
+    </ol>
+  </div>
+</section>
+
 </div>
 <footer>
-  课程知识点依据：《金融市场与金融机构》第十版 第四章（债券供求与利率决定）· 第五章（期限结构）· 第一章 1.5 节<br>
-  版本 v0.1.0 · 更新记录见 CHANGELOG.md · 项目仓库见 README.md
+  课程知识点依据：《金融市场与金融机构》第十版 第四章 · 第五章 · 第一章 1.5 节<br>
+  版本 v0.1.1 · 更新记录见 CHANGELOG.md · 过程证据见"证据包"标签页与 evidence.html
 </footer>
 <script>
+function switchTab(name){
+  document.querySelectorAll(".tabpane").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("tab-"+name).classList.add("active");
+  document.querySelector('nav button[data-tab="'+name+'"]').classList.add("active");
+  if(name==="data"){ setTimeout(resizeCharts, 50); }
+}
+
 const D = window.YIELD_DATA || [];
 const pct = v => v === null || v === undefined ? null : (+v).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
 function fmtDate(s){ return s ? String(s).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3") : s; }
 const dates = D.map(r => fmtDate(r["日期"]));
 const tenorKeys = ["1Y","2Y","5Y","10Y"];
+let chartCurve, chartSpread;
 
-// 快照卡片
+// 快照卡片与数据概览
 if (D.length) {
   const last = D[D.length-1], prev = D[D.length-2];
   document.getElementById("c-date").textContent = fmtDate(last["日期"]);
@@ -66,33 +264,45 @@ if (D.length) {
   document.getElementById("c-spread").textContent = sp;
   const spreads = D.map(r => +r["10Y-1Y利差(bp)"]);
   const rank = spreads.filter(x => x <= sp).length / spreads.length * 100;
-  document.getElementById("c-pct").textContent = rank.toFixed(0) + "%";
+  document.getElementById("c-pct").textContent = rank.toFixed(1) + "%";
+  const t10 = D.map(r => +r["10Y"]);
+  const avg = a => (a.reduce((s,x)=>s+x,0)/a.length).toFixed(2);
+  document.getElementById("d-rows").textContent = D.length + " 个交易日";
+  document.getElementById("d-range").textContent = dates[0] + " — " + dates[dates.length-1];
+  document.getElementById("d-spread-stat").textContent = avg(spreads) + " / " + Math.min(...spreads).toFixed(1) + " / " + Math.max(...spreads).toFixed(1) + " bp";
+  document.getElementById("d-10y-stat").textContent = avg(t10) + "% / " + Math.min(...t10).toFixed(2) + "% / " + Math.max(...t10).toFixed(2) + "%";
 }
 
-// 图1：期限结构曲线（最近60日，每日一条线）
-const recent = D.slice(-60);
-const curveX = tenorKeys;
-const series = recent.map(r => ({ name: fmtDate(r["日期"]), type: "line", data: tenorKeys.map(k => +r[k]), symbolSize: 3, lineStyle: { width: 1 }, emphasis: { focus: "series" } }));
-series[series.length-1].lineStyle = { width: 3, color: "#c62828" };
-series[series.length-1].symbolSize = 6;
-echarts.init(document.getElementById("chart-curve")).setOption({
-  tooltip: { trigger: "item", valueFormatter: v => v + "%" },
-  legend: { type: "scroll", bottom: 0, textStyle: { fontSize: 10 } },
-  grid: { left: 50, right: 20, top: 20, bottom: 70 },
-  xAxis: { type: "category", data: curveX, name: "期限" },
-  yAxis: { type: "value", name: "收益率(%)" },
-  series
-});
-
-// 图2：利差时序
-echarts.init(document.getElementById("chart-spread")).setOption({
-  tooltip: { trigger: "axis" },
-  grid: { left: 50, right: 20, top: 20, bottom: 40 },
-  xAxis: { type: "category", data: dates },
-  yAxis: { type: "value", name: "利差(bp)" },
-  dataZoom: [{ type: "inside" }, { type: "slider", height: 18, bottom: 6 }],
-  series: [{ name: "10Y-1Y利差", type: "line", data: D.map(r => +(+r["10Y-1Y利差(bp)"]).toFixed(1)), showSymbol: false, lineStyle: { width: 2, color: "#1565c0" }, areaStyle: { opacity: .08 } }]
-});
+function drawCharts(){
+  // 图1：期限结构曲线（最近60日）
+  const recent = D.slice(-60);
+  const series = recent.map(r => ({ name: fmtDate(r["日期"]), type: "line", data: tenorKeys.map(k => +r[k]), symbolSize: 3, lineStyle: { width: 1 }, emphasis: { focus: "series" } }));
+  series[series.length-1].lineStyle = { width: 3, color: "#c62828" };
+  series[series.length-1].symbolSize = 6;
+  chartCurve = echarts.init(document.getElementById("chart-curve"));
+  chartCurve.setOption({
+    tooltip: { trigger: "item", valueFormatter: v => v + "%" },
+    legend: { type: "scroll", bottom: 0, textStyle: { fontSize: 10 } },
+    grid: { left: 50, right: 20, top: 20, bottom: 70 },
+    xAxis: { type: "category", data: tenorKeys, name: "期限" },
+    yAxis: { type: "value", name: "收益率(%)" },
+    series
+  });
+  // 图2：利差时序
+  chartSpread = echarts.init(document.getElementById("chart-spread"));
+  chartSpread.setOption({
+    tooltip: { trigger: "axis" },
+    grid: { left: 50, right: 20, top: 20, bottom: 40 },
+    xAxis: { type: "category", data: dates },
+    yAxis: { type: "value", name: "利差(bp)" },
+    dataZoom: [{ type: "inside" }, { type: "slider", height: 18, bottom: 6 }],
+    series: [{ name: "10Y-1Y利差", type: "line", data: D.map(r => +(+r["10Y-1Y利差(bp)"]).toFixed(1)), showSymbol: false, lineStyle: { width: 2, color: "#1565c0" }, areaStyle: { opacity: .08 } }]
+  });
+}
+function resizeCharts(){ chartCurve && chartCurve.resize(); chartSpread && chartSpread.resize(); }
+window.addEventListener("resize", resizeCharts);
+drawCharts();
+setTimeout(resizeCharts, 100);
 </script>
 </body>
 </html>
