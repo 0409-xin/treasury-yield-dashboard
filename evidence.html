@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>过程证据 · 中国国债收益率曲线看板</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","SimHei",sans-serif; background:#f4f7fb; color:#222; line-height:1.75; }
+  header { background:#0d47a1; color:#fff; padding:26px 32px; }
+  header h1 { font-size:22px; } header p { font-size:13px; opacity:.85; margin-top:6px; }
+  .wrap { max-width:1000px; margin:0 auto; padding:22px 20px 60px; }
+  section { background:#fff; border-radius:10px; padding:20px 24px; margin-bottom:16px; box-shadow:0 1px 4px rgba(13,71,161,.08); }
+  h2 { font-size:16px; color:#0d47a1; margin-bottom:10px; padding-left:10px; border-left:4px solid #1565c0; }
+  h3 { font-size:14px; color:#1565c0; margin:14px 0 6px; }
+  p, li { font-size:13.5px; }
+  ul, ol { padding-left:22px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0; }
+  th { background:#e8eef7; color:#0d47a1; padding:7px 8px; border:1px solid #c3d3e8; text-align:left; }
+  td { padding:7px 8px; border:1px solid #c3d3e8; vertical-align:top; }
+  code { background:#f1f5fa; padding:1px 5px; border-radius:3px; font-size:12px; color:#0d47a1; }
+  .badge { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; background:#e8f5e9; color:#2e7d32; margin-left:6px; }
+  .badge.fail { background:#ffebee; color:#c62828; }
+  .kpi { display:flex; gap:12px; flex-wrap:wrap; margin:10px 0; }
+  .kpi div { flex:1; min-width:150px; background:#f7f9fd; border-radius:8px; padding:12px; border:1px solid #e3eaf5; }
+  .kpi .n { font-size:20px; font-weight:700; color:#0d47a1; }
+  .kpi .l { font-size:11.5px; color:#666; }
+  .note { background:#fff8e1; border-left:4px solid #ffb300; padding:10px 14px; font-size:13px; margin:10px 0; }
+  footer { text-align:center; font-size:12px; color:#999; padding:10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>过程证据包 · 中国国债收益率曲线看板</h1>
+  <p>对应任务书"三、项目真实性与期末展示要求"· 六类证据逐项可核验 · 版本 v0.1.1（2026-10-28）</p>
+</header>
+<div class="wrap">
+
+<section>
+  <h2>核心数据快照（截至 2026-10-27）</h2>
+  <div class="kpi">
+    <div><div class="n">6197</div><div class="l">有效交易日（2002-01-04 起）</div></div>
+    <div><div class="n">2.0406%</div><div class="l">10Y 国债收益率</div></div>
+    <div><div class="n">80.0 bp</div><div class="l">10Y − 1Y 利差</div></div>
+    <div><div class="n">18.2%</div><div class="l">利差历史分位</div></div>
+  </div>
+  <p>曲线形态：1Y 1.2403% → 2Y 1.3487% → 5Y 1.6258% → 10Y 2.0406%，整体偏平坦（利差处历史低分位）。</p>
+</section>
+
+<section>
+  <h2>一、课程知识点依据</h2>
+  <table>
+    <tr><th>编号</th><th>知识点（章/节）</th><th>要点</th><th>落地方式</th><th>核验位置</th></tr>
+    <tr><td>E1-1</td><td>第四章 第一节 资产需求理论</td><td>财富/预期回报/风险/流动性决定债券需求</td><td>解释 10Y 变动方向</td><td>weekly-log 预测依据</td></tr>
+    <tr><td>E1-2</td><td>第四章 第二节 债券市场供求</td><td>供给增加→价格降、利率升</td><td>解释政府债供给对长端压力</td><td>看板利差图注释</td></tr>
+    <tr><td>E1-3</td><td>第四章 第三节 费雪效应</td><td>i = iᵣ + πᵉ</td><td>v0.3 引入 CPI 做联动检验</td><td>CHANGELOG 计划段</td></tr>
+    <tr><td>E1-4</td><td>第五章 第三节 期限结构三理论</td><td>预期理论 / 分割市场 / 流动性溢价</td><td>利差作为曲线形态代理变量</td><td>benchmark.md 第三节</td></tr>
+    <tr><td>E1-5</td><td>第一章 1.5 节 数据实操</td><td>长短端利率均值/标准差比较</td><td>自动化为日更脚本并扩展 2Y/5Y</td><td>scripts/fetch_data.py</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>二、Skill 与工具使用记录（含失败）</h2>
+  <table>
+    <tr><th>时间</th><th>工具 / Skill</th><th>用途</th><th>结果</th></tr>
+    <tr><td>10-27</td><td>python-docx / python-pptx</td><td>解析任务书与 8 章课件，提取章节结构</td><td><span class="badge">成功</span></td></tr>
+    <tr><td>10-28</td><td>文档编排管线（S1 创作 → S2 排版 → S3 HTML→DOCX）</td><td>生成期中方案 Word（封面/目录/页码）</td><td><span class="badge">成功</span> 预检与出门校验全通过</td></tr>
+    <tr><td>10-28</td><td>AkShare <code>bond_china_yield</code></td><td>原计划抓取中债收益率</td><td><span class="badge fail">失败</span> 依赖安装两次超时（>25 分钟）</td></tr>
+    <tr><td>10-28</td><td>Python 标准库 urllib + 东方财富 RPTA_WEB_TREASURYYIELD</td><td>替代方案抓取（中债 CMT 口径）</td><td><span class="badge">成功</span> 19 页 / 9375 条原始记录</td></tr>
+    <tr><td>10-28</td><td>ECharts 5.5</td><td>期限结构曲线、利差时序、缩放交互</td><td><span class="badge">成功</span> index.html v1</td></tr>
+  </table>
+  <div class="note"><strong>Skill 无法替代的个人判断：</strong>期限口径选择（中债 CMT vs 交易所收盘）、缺失值与异常值处理规则、预测方向的给出与证伪责任。</div>
+</section>
+
+<section>
+  <h2>三、关键输入与输出</h2>
+  <h3>输入</h3>
+  <ul>
+    <li>接口：<code>datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_WEB_TREASURYYIELD</code></li>
+    <li>字段映射：EMM00588704→1Y、EMM00166462→2Y、EMM00166466→5Y、EMM00166469→10Y</li>
+    <li>原始记录 9375 条（接口 count 字段，脚本日志留痕）；课程材料：第 1/2/3/4/5/7/11/12 章课件 + 任务书</li>
+  </ul>
+  <h3>输出</h3>
+  <table>
+    <tr><th>指标</th><th>数值</th></tr>
+    <tr><td>有效样本</td><td>6197 个交易日（2002-01-04 — 2026-10-27）</td></tr>
+    <tr><td>最新曲线</td><td>1Y 1.2403% / 2Y 1.3487% / 5Y 1.6258% / 10Y 2.0406%</td></tr>
+    <tr><td>利差统计</td><td>当前 80.0bp；历史均值 115.9bp；最小 -175.8bp；最大 650.8bp；分位 18.2%</td></tr>
+    <tr><td>10Y 统计</td><td>均值 3.72%；最小 0.06%；最大 10.54%</td></tr>
+    <tr><td>产物</td><td><code>data/china_treasury_yields.csv</code>、<code>data/data.js</code>、<code>index.html</code></td></tr>
+  </table>
+  <p>复现命令：<code>python scripts/fetch_data.py</code></p>
+</section>
+
+<section>
+  <h2>四、版本修改说明（改了什么、为什么改）</h2>
+  <table>
+    <tr><th>提交</th><th>变更</th><th>原因</th></tr>
+    <tr><td>de2c9b6</td><td>初始化仓库：README、依赖清单</td><td>立项，锚定课程知识点</td></tr>
+    <tr><td>962ee61</td><td>抓取脚本 v1（AkShare 方案）</td><td>首次技术路线</td></tr>
+    <tr><td>c8766dc</td><td>看板 v1：曲线 + 利差 + 快照卡片</td><td>形成可访问原型</td></tr>
+    <tr><td>d9fbfef</td><td>数据首次入库（9375 条原始记录）</td><td>留存原始输入证据</td></tr>
+    <tr><td>5dbd029</td><td>对标材料、周报 Week1、版本日志、提交清单</td><td>补齐任务书证据</td></tr>
+    <tr><td>本次</td><td>抓取改零依赖直连；缺失值清洗 9375→6197；新增证据包</td><td>AkShare 不可行；早期 1Y/10Y 空值会污染分位数</td></tr>
+  </table>
+  <div class="note">清洗前后利差分位均为 18.2%，说明剔除早期缺失样本未改变结论——这是口径判断的实证留痕，而非随意删数。</div>
+</section>
+
+<section>
+  <h2>五、项目链接</h2>
+  <ul>
+    <li>代码仓库（本地）：<code>treasury-yield-dashboard/</code>（已 git 初始化，多次功能粒度提交）</li>
+    <li>代码仓库（GitHub）：待推送后填写 <code>https://github.com/&lt;用户名&gt;/treasury-yield-dashboard</code></li>
+    <li>在线看板（GitHub Pages）：部署后填写 <code>https://&lt;用户名&gt;.github.io/treasury-yield-dashboard/</code></li>
+    <li>本证据页：仓库根目录 <code>evidence.html</code>；看板：<code>index.html</code></li>
+    <li>数据集：<code>data/china_treasury_yields.csv</code>；操作说明：<code>README.md</code></li>
+  </ul>
+</section>
+
+<section>
+  <h2>六、行业对标材料</h2>
+  <table>
+    <tr><th>对标对象</th><th>链接</th><th>关键差距</th></tr>
+    <tr><td>中国债券信息网（中债估值）</td><td>yield.chinabond.com.cn</td><td>数据广度与官方权威性</td></tr>
+    <tr><td>英为财情</td><td>cn.investing.com</td><td>历史回溯长度、多市场对比</td></tr>
+    <tr><td>中金固收研究</td><td>research.cicc.com</td><td>政策解读与一线信息</td></tr>
+    <tr><td>集思录</td><td>www.jisilu.cn</td><td>工具化程度（轮动信号、预警）</td></tr>
+  </table>
+  <p>完整差距诊断见 <code>docs/benchmark.md</code>。</p>
+</section>
+
+<section>
+  <h2>七、真实性与可证伪声明</h2>
+  <ol>
+    <li><strong>可能推翻当前判断的证据</strong>：若未来 2 个月出现货币政策超预期转向，利差可能快速走阔，"曲线偏平坦将持续"的判断失效；若中债 CMT 口径修订，历史分位数需重算。</li>
+    <li><strong>结论边界</strong>：分位数依赖 2002 年以来样本；2002–2005 年利差波动极大（最大 650.8bp），故以分位数而非均值为主指标。</li>
+    <li><strong>尚未完成、如实披露</strong>：GitHub 推送与 Pages 部署待本人账号完成；30Y 期限未接入；预测仅 1 次记录，验证闭环未形成。</li>
+  </ol>
+</section>
+
+<footer>过程证据包 v0.1.1 · 生成于 2026-10-28 · 项目仓库：treasury-yield-dashboard</footer>
+</div>
+</body>
+</html>

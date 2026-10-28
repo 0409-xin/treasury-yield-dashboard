@@ -22,9 +22,11 @@ treasury-yield-dashboard/
 ├── index.html                  # 看板（期限结构曲线 + 10Y-1Y 利差 + 分位数）
 ├── scripts/fetch_data.py       # 数据抓取脚本（AkShare → 中债收益率曲线）
 ├── data/china_treasury_yields.csv  # 日度收益率数据集
+├── evidence.html               # 过程证据页（六类证据，可在线访问）
 ├── docs/
 │   ├── benchmark.md            # 行业对标材料（对标链接 + 差距分析）
 │   ├── weekly-log.md           # 项目周报（预测—验证记录）
+│   ├── process-evidence.md     # 过程证据说明（六类证据）
 │   └── submission-links.md     # 期中提交清单四项汇总
 ├── CHANGELOG.md                # 版本日志
 └── README.md

@@ -65,7 +65,7 @@ def main():
         if rec["10Y"] is not None and rec["1Y"] is not None:
             rec["10Y-1Y利差(bp)"] = round((rec["10Y"] - rec["1Y"]) * 100, 1)
         else:
-            rec["10Y-1Y利差(bp)"] = None
+            continue  # 数据清洗：早期缺失 1Y/10Y 的行不纳入数据集（避免空值污染分位数计算）
         out.append(rec)
     out.sort(key=lambda x: x["日期"])
 
