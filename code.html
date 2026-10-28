@@ -33,7 +33,6 @@
 ├── scripts/fetch_data.py           # 数据抓取脚本（零第三方依赖）
 ├── data/china_treasury_yields.csv  # 数据集（utf-8-sig）
 ├── data/data.js                    # 看板数据源
-├── dist/*.zip                      # 项目嵌套包（打包产物）
 ├── docs/benchmark.md               # 行业对标材料
 ├── docs/weekly-log.md              # 项目周报（预测—验证）
 ├── docs/process-evidence.md        # 过程证据说明
@@ -84,7 +83,7 @@ with open(JS_OUT, "w", encoding="utf-8") as f:
       <tr><td>5dbd029</td><td>对标材料、周报 Week1、版本日志、提交清单</td><td>补齐任务书证据</td></tr>
       <tr><td>d6685fc</td><td>过程证据包 + 数据清洗（9375→6197）</td><td>空值污染分位数；AkShare 不可行</td></tr>
       <tr><td>dc4d2b6</td><td>单页五标签结构</td><td>导航方式调整</td></tr>
-      <tr><td>本次</td><td>拆分为独立页面 + 嵌套包</td><td>五个部分相互独立，便于逐项核验与打包提交</td></tr>
+      <tr><td>本次</td><td>拆分为独立页面 + 嵌套目录（取消压缩包）</td><td>五个部分相互独立，原始文件直接可下载、可打开</td></tr>
     </table>
   </div>
 
