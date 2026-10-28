@@ -11,7 +11,7 @@
 <body>
 <header>
   <h1>中国国债收益率曲线看板</h1>
-  <p>数据来源：东方财富公开接口（中债国债收益率曲线 CMT 口径）· 零依赖可复现 · 仅供学习研究，不构成投资建议</p>
+  <p>数据源：东方财富公开接口（中债国债收益率曲线 CMT 口径）· 数据截至 2026-10-27 · 仅供学习研究，不构成投资建议</p>
   <nav>
     <a href="code.html">代码</a>
     <a href="readme.html">README</a>
@@ -20,86 +20,112 @@
     <a href="package.html">嵌套包</a>
   </nav>
 </header>
+
 <div class="container">
 
   <div class="cards">
-    <div class="card"><div class="label">最新日期</div><div class="value" id="c-date">—</div><div class="sub">数据更新日</div></div>
-    <div class="card"><div class="label">10 年期收益率</div><div class="value" id="c-10y">—</div><div class="sub" id="c-10y-chg">较上一交易日</div></div>
-    <div class="card"><div class="label">10Y − 1Y 利差</div><div class="value" id="c-spread">—</div><div class="sub">单位：bp</div></div>
-    <div class="card"><div class="label">利差历史分位</div><div class="value" id="c-pct">—</div><div class="sub">2002 年以来</div></div>
+    <div class="card"><div class="label">最新数据日</div><div class="value" id="c-date">2026-10-27</div><div class="sub">6197 个有效交易日</div></div>
+    <div class="card"><div class="label">10 年期收益率</div><div class="value" id="c-10y">2.0406%</div><div class="sub" id="c-10y-chg">较上一交易日 —</div></div>
+    <div class="card"><div class="label">10Y − 1Y 利差</div><div class="value" id="c-spread">80.0</div><div class="sub">单位：bp</div></div>
+    <div class="card"><div class="label">利差历史分位</div><div class="value" id="c-pct">18.2%</div><div class="sub">2002 年以来 · 偏平坦</div></div>
   </div>
 
-  <div class="panel"><h2>期限结构曲线（近 60 个交易日）</h2><div id="chart-curve" class="chart"></div></div>
-  <div class="panel"><h2>10Y − 1Y 利差走势（bp）</h2><div id="chart-spread" class="chart"></div></div>
+  <div class="panel">
+    <h2>期限结构曲线（近 60 个交易日）</h2>
+    <div id="chart-curve" class="chart"></div>
+    <div class="note">读法：每条线是一个交易日的 1Y→10Y 曲线，红色加粗为最新一日。曲线越陡，长端相对短端的补偿越高；曲线平坦化通常对应市场对增长/通胀预期偏弱或短端资金偏紧。</div>
+  </div>
+
+  <div class="panel">
+    <h2>10Y − 1Y 利差走势（bp，2002 年至今）</h2>
+    <div id="chart-spread" class="chart"></div>
+    <div class="note">当前 80.0bp 处于历史 18.2% 分位（均值 115.9bp、中位数 105.4bp、区间 −175.8～650.8bp）。2002–2005 年曾出现 39 个倒挂交易日（最低 −175.8bp），此后未再倒挂。</div>
+  </div>
+
+  <div class="panel">
+    <h2>最新五个交易日</h2>
+    <table>
+      <tr><th>日期</th><th>1Y (%)</th><th>2Y (%)</th><th>5Y (%)</th><th>10Y (%)</th><th>10Y−1Y 利差 (bp)</th></tr>
+      <tr><td>2026-10-21</td><td>1.2497</td><td>1.3557</td><td>1.6412</td><td>2.0630</td><td>81.3</td></tr>
+      <tr><td>2026-10-22</td><td>1.2460</td><td>1.3532</td><td>1.6414</td><td>2.0640</td><td>81.8</td></tr>
+      <tr><td>2026-10-23</td><td>1.2452</td><td>1.3532</td><td>1.6400</td><td>2.0675</td><td>82.2</td></tr>
+      <tr><td>2026-10-26</td><td>1.2428</td><td>1.3532</td><td>1.6376</td><td>2.0622</td><td>81.9</td></tr>
+      <tr><td>2026-10-27</td><td>1.2403</td><td>1.3487</td><td>1.6258</td><td>2.0406</td><td>80.0</td></tr>
+    </table>
+    <p class="muted">近 5 个交易日 10Y 累计下行 2.24bp、1Y 下行 0.94bp，利差收窄 1.3bp——属于窄幅震荡，尚无方向性突破。</p>
+  </div>
 
   <div class="panel">
     <h2>数据集概览</h2>
     <table>
-      <tr><th>指标</th><th>数值</th></tr>
-      <tr><td>有效样本</td><td id="d-rows">—</td></tr>
-      <tr><td>样本区间</td><td id="d-range">—</td></tr>
-      <tr><td>利差统计（均值 / 最小 / 最大）</td><td id="d-spread-stat">—</td></tr>
-      <tr><td>10Y 统计（均值 / 最小 / 最大）</td><td id="d-10y-stat">—</td></tr>
-      <tr><td>字段</td><td>日期、1Y、2Y、5Y、10Y（%）、10Y-1Y利差（bp）</td></tr>
-      <tr><td>下载</td><td><a href="data/china_treasury_yields.csv" download>china_treasury_yields.csv（utf-8-sig，Excel 可直接打开）</a></td></tr>
+      <tr><th>项目</th><th>内容</th></tr>
+      <tr><td>有效样本</td><td><span id="d-rows">6197</span> 个交易日（已剔除 1Y/10Y 缺失记录）</td></tr>
+      <tr><td>样本区间</td><td><span id="d-range">2002-01-04 — 2026-10-27</span></td></tr>
+      <tr><td>字段</td><td>日期、1Y、2Y、5Y、10Y（单位 %）、10Y-1Y利差（单位 bp）</td></tr>
+      <tr><td>利差统计</td><td><span id="d-spread-stat">均值 115.9 / 最小 −175.8 / 最大 650.8 bp</span></td></tr>
+      <tr><td>10Y 统计</td><td><span id="d-10y-stat">均值 3.72% / 最小 0.06% / 最大 10.54%</span></td></tr>
+      <tr><td>最新分位</td><td>10Y 处于历史 2.9% 分位，1Y 处于 1.9% 分位（绝对水平处于历史极低位）</td></tr>
+      <tr><td>年度均值（利差）</td><td>2022 年 100.7bp · 2023 年 75.9bp · 2024 年 71.5bp · 2025 年 59.7bp · 2026 年至今 93.4bp</td></tr>
+      <tr><td>数据下载</td><td><a class="dl" href="data/china_treasury_yields.csv" download>⬇ china_treasury_yields.csv</a><span class="muted">utf-8-sig 编码，Excel 可直接打开</span></td></tr>
     </table>
-    <div class="note">口径说明：早期样本（2002–2005）利差波动极大（最大 650.8bp），对均值影响较大，故以<b>分位数</b>而非均值作为主指标。</div>
+    <div class="note">口径说明：早期样本（2002–2005）利差波动极大，均值易被极值拉动，因此本看板以<b>分位数</b>而非均值作为主判据。所有数值均可由 <code>python scripts/fetch_data.py</code> 复现。</div>
   </div>
 
 </div>
+
 <footer>
-  课程知识点依据：《金融市场与金融机构》第十版 第四章 · 第五章 · 第一章 1.5 节<br>
-  版本 v0.1.3 · 更新记录见 CHANGELOG.md
+  课程依据：《金融市场与金融机构》（第十版）第四章 利率变动 · 第五章 风险与期限结构 · 第一章 1.5 节 数据实操<br>
+  版本 v1.0.0（期中提交版）· 版本记录见 CHANGELOG.md
 </footer>
+
 <script>
 const D = window.YIELD_DATA || [];
 const pct = v => v === null || v === undefined ? null : (+v).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
-const fmtDate = s => s ? String(s).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3") : s;
-const dates = D.map(r => fmtDate(r["日期"]));
+const dates = D.map(r => String(r["日期"]).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3"));
 const tenorKeys = ["1Y","2Y","5Y","10Y"];
 
 if (D.length) {
   const last = D[D.length-1], prev = D[D.length-2];
-  document.getElementById("c-date").textContent = fmtDate(last["日期"]);
+  document.getElementById("c-date").textContent = dates[dates.length-1];
   document.getElementById("c-10y").textContent = pct(last["10Y"]) + "%";
   if (prev) {
-    const chg = (last["10Y"] - prev["10Y"]).toFixed(3);
+    const chg = (last["10Y"] - prev["10Y"]).toFixed(2);
     const el = document.getElementById("c-10y-chg");
-    el.textContent = "较上一交易日 " + (chg > 0 ? "↑" : chg < 0 ? "↓" : "→") + " " + Math.abs(chg) + "bp";
+    el.textContent = "较上一交易日 " + (chg > 0 ? "↑ " : chg < 0 ? "↓ " : "→ ") + Math.abs(chg) + "bp";
     el.className = "sub " + (chg > 0 ? "pos" : chg < 0 ? "neg" : "");
   }
   const sp = +(last["10Y-1Y利差(bp)"]).toFixed(1);
-  document.getElementById("c-spread").textContent = sp;
+  document.getElementById("c-spread").textContent = sp.toFixed(1);
   const spreads = D.map(r => +r["10Y-1Y利差(bp)"]);
   document.getElementById("c-pct").textContent = (spreads.filter(x => x <= sp).length / spreads.length * 100).toFixed(1) + "%";
   const t10 = D.map(r => +r["10Y"]);
   const avg = a => (a.reduce((s,x)=>s+x,0)/a.length).toFixed(2);
-  document.getElementById("d-rows").textContent = D.length + " 个交易日";
+  document.getElementById("d-rows").textContent = D.length;
   document.getElementById("d-range").textContent = dates[0] + " — " + dates[dates.length-1];
-  document.getElementById("d-spread-stat").textContent = avg(spreads) + " / " + Math.min(...spreads).toFixed(1) + " / " + Math.max(...spreads).toFixed(1) + " bp";
-  document.getElementById("d-10y-stat").textContent = avg(t10) + "% / " + Math.min(...t10).toFixed(2) + "% / " + Math.max(...t10).toFixed(2) + "%";
+  document.getElementById("d-spread-stat").textContent = "均值 " + avg(spreads) + " / 最小 " + Math.min(...spreads).toFixed(1) + " / 最大 " + Math.max(...spreads).toFixed(1) + " bp";
+  document.getElementById("d-10y-stat").textContent = "均值 " + avg(t10) + "% / 最小 " + Math.min(...t10).toFixed(2) + "% / 最大 " + Math.max(...t10).toFixed(2) + "%";
 }
 
 const recent = D.slice(-60);
-const series = recent.map(r => ({ name: fmtDate(r["日期"]), type:"line", data: tenorKeys.map(k => +r[k]), symbolSize:3, lineStyle:{width:1}, emphasis:{focus:"series"} }));
+const series = recent.map(r => ({ name: String(r["日期"]), type:"line", data: tenorKeys.map(k => +r[k]), symbolSize:3, lineStyle:{width:1}, emphasis:{focus:"series"} }));
 if (series.length) { series[series.length-1].lineStyle = { width:3, color:"#c62828" }; series[series.length-1].symbolSize = 6; }
 const c1 = echarts.init(document.getElementById("chart-curve"));
 c1.setOption({
-  tooltip:{ trigger:"item", valueFormatter:v => v+"%" },
+  tooltip:{ trigger:"item", valueFormatter:v => v + "%" },
   legend:{ type:"scroll", bottom:0, textStyle:{fontSize:10} },
-  grid:{ left:50, right:20, top:20, bottom:70 },
-  xAxis:{ type:"category", data:tenorKeys, name:"期限" },
-  yAxis:{ type:"value", name:"收益率(%)" },
+  grid:{ left:56, right:24, top:24, bottom:70 },
+  xAxis:{ type:"category", data:tenorKeys, name:"期限", boundaryGap:false },
+  yAxis:{ type:"value", name:"收益率 (%)", scale:true },
   series
 });
 const c2 = echarts.init(document.getElementById("chart-spread"));
 c2.setOption({
-  tooltip:{ trigger:"axis" },
-  grid:{ left:50, right:20, top:20, bottom:40 },
-  xAxis:{ type:"category", data:dates },
-  yAxis:{ type:"value", name:"利差(bp)" },
-  dataZoom:[{type:"inside"},{type:"slider", height:18, bottom:6}],
-  series:[{ name:"10Y-1Y利差", type:"line", data:D.map(r => +(+r["10Y-1Y利差(bp)"]).toFixed(1)), showSymbol:false, lineStyle:{width:2, color:"#1565c0"}, areaStyle:{opacity:.08} }]
+  tooltip:{ trigger:"axis", valueFormatter:v => v + " bp" },
+  grid:{ left:56, right:24, top:24, bottom:56 },
+  xAxis:{ type:"category", data:dates, boundaryGap:false },
+  yAxis:{ type:"value", name:"利差 (bp)", scale:true },
+  dataZoom:[{type:"inside"},{type:"slider", height:16, bottom:8}],
+  series:[{ name:"10Y-1Y 利差", type:"line", data:D.map(r => +r["10Y-1Y利差(bp)"]), showSymbol:false, lineStyle:{width:1.6, color:"#1565c0"}, areaStyle:{opacity:.08} }]
 });
 window.addEventListener("resize", () => { c1.resize(); c2.resize(); });
 </script>

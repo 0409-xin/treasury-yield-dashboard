@@ -8,8 +8,8 @@
 </head>
 <body>
 <header>
-  <h1>代码</h1>
-  <p>项目结构、核心脚本与 Git 提交记录 · v0.1.3</p>
+  <h1>中国国债收益率曲线看板</h1>
+  <p>项目原型 · 代码结构、核心脚本与提交记录</p>
   <nav>
     <a href="code.html" class="active">代码</a>
     <a href="readme.html">README</a>
@@ -18,76 +18,134 @@
     <a href="package.html">嵌套包</a>
   </nav>
 </header>
+
 <div class="container">
 
   <div class="panel">
-    <h2>项目结构</h2>
-<pre>treasury-yield-dashboard/
-├── index.html                      # 数据看板（期限结构曲线 / 利差时序 / 数据集概览）
-├── code.html                       # 本页：代码结构与提交记录
-├── readme.html                     # 使用说明
-├── links.html                      # 项目访问路径与对标链接
-├── package.html                    # 嵌套包（可下载）
-├── evidence.html                   # 过程证据页（完整版）
-├── assets/style.css                # 站点样式
-├── scripts/fetch_data.py           # 数据抓取脚本（零第三方依赖）
-├── data/china_treasury_yields.csv  # 数据集（utf-8-sig）
-├── data/data.js                    # 看板数据源
-├── docs/benchmark.md               # 行业对标材料
-├── docs/weekly-log.md              # 项目周报（预测—验证）
-├── docs/process-evidence.md        # 过程证据说明
-├── docs/submission-links.md        # 期中提交清单汇总
-├── CHANGELOG.md                    # 版本日志
-└── README.md</pre>
+    <h2>仓库结构</h2>
+<pre class="tree">treasury-yield-dashboard/
+├── index.html                    数据页：快照卡片 + 期限结构曲线 + 利差走势 + 数据集概览
+├── code.html                     代码页：本页，结构与脚本说明
+├── readme.html                   README 页：使用说明与知识点依据
+├── links.html                    链接页：访问路径、对标对象、发布步骤
+├── package.html                  嵌套包页：分层目录与逐文件下载
+├── evidence.html                 过程证据页：六类证据（附页）
+├── assets/style.css              站点样式（五页共用）
+├── scripts/fetch_data.py         数据抓取与清洗脚本（零第三方依赖）
+├── data/
+│   ├── china_treasury_yields.csv 数据集：6197 个交易日
+│   └── data.js                   看板数据源（file:// 打开也能加载）
+├── docs/
+│   ├── benchmark.md              行业对标与差距诊断
+│   ├── weekly-log.md             项目周报（预测—验证记录）
+│   ├── process-evidence.md       过程证据说明（六类）
+│   └── submission-links.md       提交清单四项汇总
+├── CHANGELOG.md                  版本日志
+└── requirements.txt              依赖清单（标准库即可运行，无第三方依赖）</pre>
+    <p class="muted">6 个 HTML 页面 + 1 个脚本 + 1 个数据集构成最小可运行原型；无构建步骤、无第三方 Python 包。</p>
   </div>
 
   <div class="panel">
-    <h2>运行方式（clone 后零依赖）</h2>
-<pre>python scripts/fetch_data.py     # 抓取最新数据 → data/china_treasury_yields.csv + data.js
-python -m http.server 8000       # 本地起服务 → http://localhost:8000</pre>
-    <p>无需 <code>pip install</code>：脚本仅使用 Python 标准库（<code>urllib</code> / <code>csv</code> / <code>json</code> / <code>ssl</code>）。</p>
+    <h2>运行与复现（三条命令）</h2>
+<pre># 1. 抓取并清洗最新数据（Python 3.8+，无需 pip install）
+python scripts/fetch_data.py
+
+# 2. 直接打开看板（无需服务器）
+start index.html          # Windows
+# open index.html         # macOS
+
+# 3. 可选：本地起服务
+python -m http.server 8000   →   http://localhost:8000</pre>
+    <div class="ok">脚本输出（2026-10-28 实际运行）：<code>总记录 9375 行，共 19 页 → 已写入 china_treasury_yields.csv（6197 行）；最新日期 2026-10-27，10Y=2.0406%，利差=80.0bp</code></div>
   </div>
 
   <div class="panel">
-    <h2>核心代码（scripts/fetch_data.py）</h2>
+    <h2>核心代码 ①：字段映射与分页抓取</h2>
 <pre>API = "https://datacenter-web.eastmoney.com/api/data/v1/get"
-# 字段 → 期限映射（中债国债收益率曲线 CMT 口径）
+# 东方财富字段 → 期限
 FIELDS = {"EMM00588704": "1Y", "EMM00166462": "2Y",
           "EMM00166466": "5Y", "EMM00166469": "10Y"}
 PAGE_SIZE = 500
 
-# 分页抓取
-for p in range(1, pages + 1):
-    rows += fetch_page(p, ctx)["result"]["data"]
-
-# 数据清洗：1Y / 10Y 缺失的行不纳入（避免空值污染分位数）
-if rec["10Y"] is not None and rec["1Y"] is not None:
-    rec["10Y-1Y利差(bp)"] = round((rec["10Y"] - rec["1Y"]) * 100, 1)
-else:
-    continue
-
-# 双产物：CSV（可下载）+ data.js（本地 file:// 也可加载，绕开 CORS）
-with open(CSV_OUT, "w", newline="", encoding="utf-8-sig") as f: ...
-with open(JS_OUT, "w", encoding="utf-8") as f:
-    f.write("window.YIELD_DATA = "); json.dump(out, f, ensure_ascii=False)</pre>
+def fetch_page(page: int, ctx) -> dict:
+    url = (f"{API}?pageSize={PAGE_SIZE}&pageNumber={page}"
+           "&reportName=RPTA_WEB_TREASURYYIELD&columns=ALL&source=WEB&client=WEB")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30, context=ctx) as r:
+        return json.loads(r.read().decode("utf-8"))</pre>
+    <p>分页抓取 19 页，单页失败不中断整体流程，保证 9000+ 条历史数据一次拿全。</p>
   </div>
 
   <div class="panel">
-    <h2>Git 提交记录（改了什么 / 为什么改）</h2>
+    <h2>核心代码 ②：清洗规则与利差计算</h2>
+<pre>for r in raw:
+    rec = {"日期": (r.get("SOLAR_DATE") or "")[:10]}
+    for k, name in FIELDS.items():
+        v = r.get(k)
+        rec[name] = round(float(v), 4) if v is not None else None
+    if rec["10Y"] is not None and rec["1Y"] is not None:
+        rec["10Y-1Y利差(bp)"] = round((rec["10Y"] - rec["1Y"]) * 100, 1)
+    else:
+        continue   # 早期缺失 1Y/10Y 的行不纳入数据集，避免空值污染分位数
+    out.append(rec)</pre>
+    <p><b>为什么这样写：</b>1990 年代记录仅有部分期限，保留空值会让 <code>min/max</code> 与分位数失真（首次抓取时踩过，见 CHANGELOG v0.1.1）。因此以"1Y 与 10Y 同时存在"作为入样条件，样本由 9375 条降为 6197 条；清洗前后利差分位同为 18.2%，说明结论稳健。</p>
+  </div>
+
+  <div class="panel">
+    <h2>核心代码 ③：双产物输出</h2>
+<pre># 产物 1：CSV（utf-8-sig，Excel 双击不乱码）
+with open(CSV_OUT, "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.DictWriter(f, fieldnames=cols)
+    w.writeheader(); w.writerows(out)
+
+# 产物 2：data.js（赋值给 window，绕开 file:// 下 fetch 的跨域限制）
+with open(JS_OUT, "w", encoding="utf-8") as f:
+    f.write("window.YIELD_DATA = ")
+    json.dump(out, f, ensure_ascii=False)
+    f.write(";")</pre>
+    <p>看板要能在本地双击 <code>index.html</code> 就用，而浏览器对 <code>file://</code> 的 fetch 有跨域限制，因此数据集同时输出一份 JS 变量文件——可用性优先于架构优雅的取舍。</p>
+  </div>
+
+  <div class="panel">
+    <h2>关键技术决策</h2>
     <table>
-      <tr><th>提交</th><th>变更</th><th>原因</th></tr>
-      <tr><td>de2c9b6</td><td>初始化仓库：README、依赖清单</td><td>立项，锚定课程知识点</td></tr>
-      <tr><td>962ee61</td><td>抓取脚本 v1（AkShare 方案）</td><td>首次技术路线</td></tr>
-      <tr><td>c8766dc</td><td>看板 v1：曲线 + 利差 + 快照卡片</td><td>形成可访问原型</td></tr>
-      <tr><td>d9fbfef</td><td>数据首次入库（9375 条原始记录）</td><td>留存原始输入证据</td></tr>
-      <tr><td>5dbd029</td><td>对标材料、周报 Week1、版本日志、提交清单</td><td>补齐任务书证据</td></tr>
-      <tr><td>d6685fc</td><td>过程证据包 + 数据清洗（9375→6197）</td><td>空值污染分位数；AkShare 不可行</td></tr>
-      <tr><td>dc4d2b6</td><td>单页五标签结构</td><td>导航方式调整</td></tr>
-      <tr><td>本次</td><td>拆分为独立页面 + 嵌套目录（取消压缩包）</td><td>五个部分相互独立，原始文件直接可下载、可打开</td></tr>
+      <tr><th>决策</th><th>备选</th><th>采用</th><th>理由</th></tr>
+      <tr><td>数据获取</td><td>AkShare <code>bond_china_yield</code></td><td>标准库直连东方财富接口</td><td>AkShare 在本机网络两次安装累计超 25 分钟失败；直连零依赖、clone 即跑，字段口径同为中债 CMT</td></tr>
+      <tr><td>期限口径</td><td>1Y/2Y/5Y/10Y/30Y</td><td>1Y/2Y/5Y/10Y</td><td>该接口 30Y 覆盖不全；10Y−1Y 是教材与市场通用的曲线形态代理指标</td></tr>
+      <tr><td>图表方案</td><td>Plotly（Python 出图）</td><td>ECharts（CDN 引入）</td><td>静态页直接可用、交互更轻；改图不必重跑 Python</td></tr>
+      <tr><td>异常值处理</td><td>缩尾（winsorize）</td><td>保留原值 + 改用分位数</td><td>2002–2005 的高利差是真实市场状态（含 39 个倒挂交易日），删掉会丢失教材要讨论的"倒挂"样本</td></tr>
     </table>
   </div>
 
+  <div class="panel">
+    <h2>Git 提交记录（节选，按提交顺序）</h2>
+    <table>
+      <tr><th>序</th><th>日期</th><th>提交说明（改了什么）</th><th>对应提交要求</th></tr>
+      <tr><td>1</td><td>10-27</td><td>chore: 初始化仓库——README、依赖清单（标注课程第四章/第五章依据）</td><td>仓库基础</td></tr>
+      <tr><td>2</td><td>10-27</td><td>feat: 数据抓取脚本——中债 CMT 1Y/2Y/5Y/10Y，自动计算 10Y−1Y 利差</td><td>原型可运行</td></tr>
+      <tr><td>3</td><td>10-27</td><td>feat: 看板 v1——期限结构曲线、利差时序图、快照卡片</td><td>原型可访问</td></tr>
+      <tr><td>4</td><td>10-27</td><td>data: 首次入库——国债收益率全历史（中债 CMT 口径）</td><td>数据存放路径</td></tr>
+      <tr><td>5</td><td>10-27</td><td>docs: 对标材料、周报（Week1 含预测#1）、版本日志、提交清单</td><td>对标 + 过程记录</td></tr>
+      <tr><td>6</td><td>10-28</td><td>docs: 过程证据包——六类证据 + 数据清洗（9375→6197）</td><td>过程证据</td></tr>
+      <tr><td>7</td><td>10-28</td><td>feat: 看板升级为五标签页（代码/README/数据/链接/证据）</td><td>可访问性</td></tr>
+      <tr><td>8</td><td>10-28</td><td>feat: 拆分为五个独立页面 + 嵌套包</td><td>提交结构</td></tr>
+      <tr><td>9</td><td>10-28</td><td>refactor: 取消压缩包，改五个独立目录交付（原始文件直下）</td><td>提交形式</td></tr>
+      <tr><td>10</td><td>10-28</td><td>release: v1.0.0 期中提交版——全站重建、数据刷新、五份材料重出</td><td>本次提交</td></tr>
+    </table>
+    <p class="muted">提交粒度按"一个可验证的功能或文档"划分，每条写清改了什么，便于按记录回溯迭代过程；完整哈希见 <code>git log --oneline</code>。</p>
+  </div>
+
+  <div class="panel">
+    <h2>可核查的技术边界</h2>
+    <ul>
+      <li>数据为<b>日频收盘估值</b>，非实时行情，盘中变化不反映。</li>
+      <li>仅覆盖国债 4 个关键期限，不含国开债、地方债、信用债。</li>
+      <li>接口为第三方聚合（东方财富），口径同中债 CMT，权威值以 <a href="https://yield.chinabond.com.cn" target="_blank">中国债券信息网</a> 为准。</li>
+      <li>尚未加入预测模型（v0.3 计划），当前仅提供描述性统计与形态判读。</li>
+    </ul>
+  </div>
+
 </div>
-<footer>课程知识点依据：《金融市场与金融机构》第十版 第四章 · 第五章 · 第一章 1.5 节</footer>
+<footer>《金融市场与金融机构》期中持续项目 · 版本 v1.0.0（2026-10-28）</footer>
 </body>
 </html>

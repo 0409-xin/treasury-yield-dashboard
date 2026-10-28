@@ -1,52 +1,83 @@
 # 期中提交清单（四项汇总）
 
-> 对应任务书"五 提交清单"。期中项目说明（四部分 Word 文档）另行提交，本文件汇总其余四项。
+> 对应任务书「五 提交清单」。期中项目说明（四部分 Word 文档）另行提交，本文件汇总其余四项。
+> 版本 v1.0.0 · 2026-10-28
 
-## 1. 项目访问路径
+## 1. 项目访问路径（仓库链接、网站链接、数据存放路径）
 
-| 项目 | 路径 | 说明 |
-|------|------|------|
-| 代码仓库（本地） | `C:\Users\lenovo\WorkBuddy\2026-10-27-10-44-14\treasury-yield-dashboard\` | 已 git 初始化，含提交记录；待注册/登录 GitHub 后 `git remote add` 并推送即为公开仓库链接 |
-| 代码仓库（GitHub，部署后填写） | `https://github.com/<用户名>/treasury-yield-dashboard` | 推送后填写 |
-| 网站链接（GitHub Pages，部署后填写） | `https://<用户名>.github.io/treasury-yield-dashboard/` | 仓库 Settings → Pages → 分支 main 开启即可 |
-| 数据存放路径 | `data/china_treasury_yields.csv`（仓库内） | 字段说明见 README"数据说明" |
-| 在线文档链接（过程文档） | `docs/weekly-log.md`、`docs/benchmark.md`、`CHANGELOG.md` | 随仓库公开，可在线访问 |
+| 类型 | 地址 | 状态 |
+|---|---|---|
+| 本地仓库 | `C:\Users\lenovo\WorkBuddy\2026-10-27-10-44-14\treasury-yield-dashboard` | ✅ 已就绪（git 已初始化，10 次提交） |
+| GitHub 仓库 | `https://github.com/<用户名>/treasury-yield-dashboard` | ⏳ 待推送（步骤见下） |
+| 网站链接（Pages） | `https://<用户名>.github.io/treasury-yield-dashboard/` | ⏳ 待开启 |
+| 本地看板 | 项目根目录 `index.html`，双击打开 | ✅ 已就绪 |
+| 数据存放路径 | `data/china_treasury_yields.csv`（6197 行）、`data/data.js` | ✅ 已就绪 |
+| 在线文档 | 本仓库 `README.md` / `readme.html` / `docs/*.md` | ✅ 已就绪 |
+| 过程证据页 | `evidence.html` | ✅ 已就绪 |
 
-**GitHub Pages 开启步骤（操作说明）**：① 在 GitHub 新建公开仓库 `treasury-yield-dashboard`；② `git remote add origin <仓库地址> && git push -u origin main`；③ Settings → Pages → Source 选 `main` 分支根目录 → Save；④ 约 1 分钟后访问上面的 Pages 地址即为本项目在线看板。
+**推送三步**
+
+```bash
+git remote add origin https://github.com/<用户名>/treasury-yield-dashboard.git
+git push -u origin main
+# 然后 Settings → Pages → Deploy from a branch → main / (root) → Save
+```
 
 ## 2. 项目原型（可运行、可访问、可复现的最小成果）
 
-| 要素 | 内容 |
-|------|------|
-| 原型形态 | 静态网页看板 + 数据脚本（v0.1.0） |
-| 核心功能 | ① 期限结构曲线（1Y–30Y，近 60 日）；② 10Y-1Y 利差时序图；③ 利差历史分位卡片；④ 最新数据快照 |
-| 可运行 | `python scripts/fetch_data.py`（零第三方依赖，仅 Python 标准库），浏览器打开 `index.html` |
-| 可访问 | 本地打开即用；推 GitHub 后经 Pages 公开访问（步骤见上） |
-| 可复现 | 全部代码开源，数据来源接口写明，clone 后一键重跑 |
-| 关键输入 | 中债国债收益率曲线（CMT）日度数据 |
-| 关键输出 | `data/china_treasury_yields.csv` 数据集 + 看板图表 |
+**可运行**
 
-## 3. 行业对标材料
-
-见 `docs/benchmark.md`，包含：
-
-- 4 个对标对象的名称、链接、行业、核心功能、用户与商业模式（中国债券信息网/中债估值、英为财情、中金固收研究、集思录）；
-- 5 维度差距诊断表（数据广度、权威性、历史回溯、分析深度、工具化程度），每项含差距原因与优先级；
-- 差异化定位声明与"下一步怎样靠近"的三项具体行动。
-
-## 4. 过程记录
-
-| 记录类型 | 位置 |
-|---------|------|
-| 版本日志 | `CHANGELOG.md`（v0.1.0 已记录，Unreleased 列出 v0.2–v0.5 计划） |
-| 提交记录 | 仓库 git log（已做多次功能粒度提交，见下） |
-| 操作说明 | `README.md` 快速开始 + 本文件的 GitHub Pages 开启步骤 |
-| 项目周报 | `docs/weekly-log.md`（每周更新，含"预测—验证"记录模板，Week 1 已建立） |
-
-**Git 提交记录示例（过程证据）**：
-
+```bash
+python scripts/fetch_data.py     # 零第三方依赖，Python 3.8+
 ```
-a1b2c3d feat: 看板 v1——期限结构曲线与 10Y-1Y 利差图（对应第四章/第五章知识点）
-d4e5f6a feat: 数据抓取脚本 AkShare→中债CMT 2024至今五个关键期限
-7g8h9i0 docs: 行业对标材料、周报、版本日志、提交清单
-```
+
+输出：`9375 条原始记录 → 6197 条有效样本；最新 2026-10-27，10Y=2.0406%，利差=80.0bp`
+
+**可访问**：`index.html` 五个页面（代码/README/数据/链接/嵌套包），双击即用；发布后为 Pages 链接。
+
+**可复现**：脚本 + 数据集 + 样式全部入库，clone 后无需任何配置即可重跑；`requirements.txt` 中无第三方依赖。
+
+**原型能力边界**：4 个期限、日频、仅国债；无预测模型；无自动定时更新。
+
+## 3. 行业对标材料（对标对象链接与差距分析）
+
+| 对象 | 链接 |
+|---|---|
+| 中国债券信息网（中债估值） | https://yield.chinabond.com.cn |
+| 英为财情 | https://cn.investing.com/rates-bonds/china-government-bonds |
+| 中金固定收益研究 | https://www.cicc.com |
+| 集思录 | https://www.jisilu.cn |
+
+差距分析（六维：权威性 / 广度 / 深度 / 交互 / 过程透明 / 自动化）与差异化定位见 `docs/benchmark.md`；网页摘要见 `links.html` 第三、四节。
+
+一句话结论：权威、广度、深度属资源差距不可追平；胜点在"五分钟看懂曲线"与"每一步可检验"。
+
+## 4. 过程记录（版本日志、提交记录、操作说明、项目周报）
+
+| 类型 | 文件 | 内容 |
+|---|---|---|
+| 版本日志 | `CHANGELOG.md` | v0.1.0 → v1.0.0 每次改动与动机 |
+| 提交记录 | `git log --oneline`（10 条），摘要见 `code.html` | 按功能粒度提交，说明写"改了什么" |
+| 操作说明 | `README.md` / `readme.html` | 快速开始、数据字典、清洗规则、边界 |
+| 项目周报 | `docs/weekly-log.md` | Week 1 完整记录 + 预测 #1 + 反思；含每周模板 |
+| 过程证据 | `docs/process-evidence.md` / `evidence.html` | 六类证据 + 可证伪声明 |
+
+## 5. 五项材料与目录对应
+
+| 目录 | 对应提交要求 |
+|---|---|
+| `01-代码` | 项目原型（可运行、可复现） |
+| `02-README` | 操作说明 |
+| `03-数据` | 数据存放路径与字段说明 |
+| `04-链接` | 项目访问路径 |
+| `05-嵌套包` | 完整项目（含上述四项 + 页面 + 文档） |
+
+## 6. 提交前自检
+
+- [x] 脚本能跑通，输出与文档数值一致（6197 行、80.0bp、18.2%）
+- [x] 五个页面均可打开、互相跳转正常
+- [x] CHANGELOG 与 git 提交记录一致
+- [x] 周报含至少 1 次预测并写明验证方式
+- [x] 对标材料含链接与差距诊断
+- [ ] GitHub 仓库链接（待填）
+- [ ] Pages 网站链接（待填）

@@ -8,8 +8,8 @@
 </head>
 <body>
 <header>
-  <h1>嵌套包</h1>
-  <p>完整项目打包下载 · 含代码、数据、文档与过程证据 · v0.1.3</p>
+  <h1>中国国债收益率曲线看板</h1>
+  <p>嵌套包 · 五部分独立目录与逐文件下载（不使用压缩包）</p>
   <nav>
     <a href="code.html">代码</a>
     <a href="readme.html">README</a>
@@ -18,63 +18,88 @@
     <a href="package.html" class="active">嵌套包</a>
   </nav>
 </header>
+
 <div class="container">
 
   <div class="panel">
-    <h2>分开下载（五个独立目录，不含压缩包，逐个文件直接下载）</h2>
+    <h2>一、五个部分，分开下载</h2>
+    <p class="muted">五个部分各自独立，不压缩、不打成一个包，点文件名即直接下载原始文件。</p>
     <table>
-      <tr><th>序号</th><th>目录</th><th>文件（点击直接下载/打开）</th></tr>
-      <tr><td>1</td><td>01-代码</td><td><a href="scripts/fetch_data.py" download>fetch_data.py</a> · <a href="assets/style.css" download>style.css</a></td></tr>
-      <tr><td>2</td><td>02-README</td><td><a href="README.md" download>README.md</a> · <a href="readme.html">readme.html</a></td></tr>
-      <tr><td>3</td><td>03-数据</td><td><a href="data/china_treasury_yields.csv" download>china_treasury_yields.csv</a> · <a href="data/data.js" download>data.js</a></td></tr>
-      <tr><td>4</td><td>04-链接</td><td><a href="links.html">links.html</a> · <a href="docs/submission-links.md" download>submission-links.md</a></td></tr>
-      <tr><td>5</td><td>05-嵌套包</td><td>完整项目目录（含上述四项 + 页面 + 过程文档），见下方结构说明</td></tr>
+      <tr><th>序</th><th>部分</th><th>包含文件</th></tr>
+      <tr>
+        <td>1</td><td><b>代码</b></td>
+        <td><a href="scripts/fetch_data.py" download>fetch_data.py</a>（抓取与清洗脚本）· <a href="assets/style.css" download>style.css</a>（站点样式）</td>
+      </tr>
+      <tr>
+        <td>2</td><td><b>README</b></td>
+        <td><a href="README.md" download>README.md</a>（源文件）· <a href="readme.html">readme.html</a>（网页版）</td>
+      </tr>
+      <tr>
+        <td>3</td><td><b>数据</b></td>
+        <td><a href="data/china_treasury_yields.csv" download>china_treasury_yields.csv</a>（6197 行）· <a href="data/data.js" download>data.js</a>（看板数据源）</td>
+      </tr>
+      <tr>
+        <td>4</td><td><b>链接</b></td>
+        <td><a href="links.html">links.html</a>（访问路径 + 对标链接）· <a href="docs/submission-links.md" download>submission-links.md</a>（四项清单）</td>
+      </tr>
+      <tr>
+        <td>5</td><td><b>嵌套包</b></td>
+        <td>完整项目目录（含上述四项 + 页面 + 过程文档），结构见下节</td>
+      </tr>
     </table>
-    <div class="note">五个部分以独立目录形式提交，互不打包：01–04 为单一部分，05 为嵌套目录（内含其余四项）。</div>
+    <div class="note">提交方式：01–04 各自单独一份（每份只含该部分内容）；05 为嵌套目录，内含前四项与全部页面、文档，适合"只交一份"时使用。</div>
   </div>
 
   <div class="panel">
-    <h2>嵌套目录结构（05-嵌套包，不压缩）</h2>
-<pre>treasury-yield-dashboard-v0.1.3/
-├── 01-代码/                     ← 第一层：代码
-│   ├── scripts/fetch_data.py
-│   └── assets/style.css
-├── 02-README/
-│   └── README.md · readme.html
-├── 03-数据/                     ← 第二层：数据
-│   ├── china_treasury_yields.csv
-│   └── data.js
-├── 04-链接/
-│   ├── links.html
-│   └── submission-links.md
-├── 05-嵌套包/                   ← 第三层：嵌套（本包说明与清单）
-│   ├── PACKAGE.md
-│   └── 文件清单.txt
-├── 06-页面/                     ← 站点页面（五个独立页 + 证据页）
-│   ├── index.html  code.html  readme.html  links.html  package.html
-│   └── evidence.html
-├── docs/                        ← 过程文档
-│   ├── benchmark.md   weekly-log.md   process-evidence.md
-└── CHANGELOG.md · README.md · requirements.txt</pre>
-    <div class="note">"嵌套包"指一个目录内含分层子目录（代码 / README / 数据 / 链接 / 嵌套说明 / 页面 / 文档），老师直接打开即可按目录逐项核验，无需解压。</div>
+    <h2>二、嵌套包目录结构（05）</h2>
+<pre class="tree">05-嵌套包/
+├── index.html            数据页（快照卡 + 曲线 + 利差 + 概览）
+├── code.html             代码页
+├── readme.html           README 页
+├── links.html            链接页
+├── package.html          本页（嵌套包说明）
+├── evidence.html         过程证据页
+├── assets/style.css      六页共用样式
+├── data/                 china_treasury_yields.csv、data.js
+├── scripts/              fetch_data.py
+├── docs/                 benchmark.md、weekly-log.md、process-evidence.md、submission-links.md
+├── 01-代码/              fetch_data.py、style.css、使用说明.txt
+├── 02-README/            README.md、readme.html、使用说明.txt
+├── 03-数据/              china_treasury_yields.csv、data.js、字段说明.txt
+├── 04-链接/              links.html、submission-links.md、使用说明.txt
+├── 05-嵌套包说明/        PACKAGE.md、文件清单.txt
+├── CHANGELOG.md          版本日志
+├── README.md             项目说明
+├── requirements.txt      依赖清单（无第三方依赖）
+└── 使用说明.txt          本包怎么用</pre>
+    <p><b>为什么页面放根目录、不放进 06-页面/：</b>页面用相对路径引用 <code>assets/style.css</code> 与 <code>data/data.js</code>，放进子目录就会断链或要复制一份资源。页面与 assets、data、scripts 同级，双击即可用；01–04 子目录是为"单独抽一份提交"准备的副本。</p>
   </div>
 
   <div class="panel">
-    <h2>包内容清单</h2>
+    <h2>三、文件清单（共 31 个文件）</h2>
     <table>
-      <tr><th>序号</th><th>内容</th><th>对应提交要求</th><th>文件</th></tr>
-      <tr><td>1</td><td>代码</td><td>项目原型（可运行、可复现）</td><td>scripts/fetch_data.py、assets/style.css</td></tr>
-      <tr><td>2</td><td>README</td><td>操作说明</td><td>README.md、readme.html</td></tr>
-      <tr><td>3</td><td>数据</td><td>数据存放路径与字段说明</td><td>china_treasury_yields.csv、data.js</td></tr>
-      <tr><td>4</td><td>链接</td><td>项目访问路径</td><td>links.html、submission-links.md</td></tr>
-      <tr><td>5</td><td>嵌套包说明</td><td>打包与清单</td><td>PACKAGE.md、文件清单.txt</td></tr>
-      <tr><td>6</td><td>页面</td><td>可访问原型（网页）</td><td>index/code/readme/links/package/evidence.html</td></tr>
-      <tr><td>7</td><td>过程证据</td><td>知识点依据 / 工具记录 / 输入输出 / 版本说明</td><td>process-evidence.md、evidence.html、CHANGELOG.md、weekly-log.md</td></tr>
-      <tr><td>8</td><td>行业对标</td><td>对标对象链接与差距分析</td><td>benchmark.md</td></tr>
+      <tr><th>目录</th><th>文件</th><th>用途</th></tr>
+      <tr><td>根</td><td>index.html / code.html / readme.html / links.html / package.html / evidence.html</td><td>五个独立页面 + 证据附页</td></tr>
+      <tr><td>根</td><td>README.md / CHANGELOG.md / requirements.txt</td><td>说明、版本日志、依赖</td></tr>
+      <tr><td>assets</td><td>style.css</td><td>六页共用样式</td></tr>
+      <tr><td>scripts</td><td>fetch_data.py</td><td>数据抓取与清洗（零依赖）</td></tr>
+      <tr><td>data</td><td>china_treasury_yields.csv / data.js</td><td>数据集与看板数据源</td></tr>
+      <tr><td>docs</td><td>benchmark.md / weekly-log.md / process-evidence.md / submission-links.md</td><td>对标、周报、证据、提交清单</td></tr>
     </table>
+  </div>
+
+  <div class="panel">
+    <h2>四、拿到包后怎么用</h2>
+    <ol>
+      <li>解压（或直接打开目录）→ 双击 <code>index.html</code>，先看数据是否正常显示；</li>
+      <li>运行 <code>python scripts/fetch_data.py</code>，确认能抓到最新一天并覆盖 CSV；</li>
+      <li>对照 <code>docs/process-evidence.md</code> 六类证据逐条核验（知识点、工具、输入输出、版本、链接、对标）；</li>
+      <li>对照 <code>docs/benchmark.md</code> 看差距诊断是否成立；</li>
+      <li>看 <code>docs/weekly-log.md</code> 的预测记录，用最新数据判断上周判断对错。</li>
+    </ol>
   </div>
 
 </div>
-<footer>嵌套包 v0.1.3 · 打包日期 2026-10-28 · 完整项目 treasury-yield-dashboard</footer>
+<footer>《金融市场与金融机构》期中持续项目 · 版本 v1.0.0（2026-10-28）</footer>
 </body>
 </html>
