@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国国债收益率曲线看板</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="data/data.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", "SimHei", sans-serif; background: #f4f7fb; color: #222; }
+  header { background: #0d47a1; color: #fff; padding: 20px 32px; }
+  header h1 { font-size: 22px; font-weight: 600; }
+  header p { font-size: 13px; opacity: .85; margin-top: 4px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  .cards { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .card { flex: 1; min-width: 200px; background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(13,71,161,.08); }
+  .card .label { font-size: 12px; color: #666; }
+  .card .value { font-size: 26px; font-weight: 700; color: #0d47a1; margin-top: 4px; }
+  .card .sub { font-size: 12px; color: #999; margin-top: 4px; }
+  .panel { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(13,71,161,.08); margin-bottom: 18px; }
+  .panel h2 { font-size: 15px; color: #0d47a1; margin-bottom: 10px; }
+  .chart { width: 100%; height: 360px; }
+  footer { text-align: center; font-size: 12px; color: #999; padding: 14px; line-height: 1.8; }
+  .pos { color: #c62828; } .neg { color: #2e7d32; }
+</style>
+</head>
+<body>
+<header>
+  <h1>中国国债收益率曲线看板</h1>
+  <p>数据来源：中债国债收益率曲线（CMT）· AkShare · 仅供学习研究，不构成投资建议</p>
+</header>
+<div class="container">
+  <div class="cards">
+    <div class="card"><div class="label">最新日期</div><div class="value" id="c-date">—</div><div class="sub">数据更新日</div></div>
+    <div class="card"><div class="label">10 年期收益率</div><div class="value" id="c-10y">—</div><div class="sub" id="c-10y-chg">较上一交易日</div></div>
+    <div class="card"><div class="label">10Y − 1Y 利差</div><div class="value" id="c-spread">—</div><div class="sub">单位：bp</div></div>
+    <div class="card"><div class="label">利差历史分位</div><div class="value" id="c-pct">—</div><div class="sub">2024 年以来</div></div>
+  </div>
+  <div class="panel"><h2>期限结构曲线（近 60 个交易日）</h2><div id="chart-curve" class="chart"></div></div>
+  <div class="panel"><h2>10Y − 1Y 利差走势（bp）</h2><div id="chart-spread" class="chart"></div></div>
+</div>
+<footer>
+  课程知识点依据：《金融市场与金融机构》第十版 第四章（债券供求与利率决定）· 第五章（期限结构）· 第一章 1.5 节<br>
+  版本 v0.1.0 · 更新记录见 CHANGELOG.md · 项目仓库见 README.md
+</footer>
+<script>
+const D = window.YIELD_DATA || [];
+const pct = v => v === null || v === undefined ? null : (+v).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+function fmtDate(s){ return s ? String(s).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3") : s; }
+const dates = D.map(r => fmtDate(r["日期"]));
+const tenorKeys = ["1Y","2Y","5Y","10Y"];
+
+// 快照卡片
+if (D.length) {
+  const last = D[D.length-1], prev = D[D.length-2];
+  document.getElementById("c-date").textContent = fmtDate(last["日期"]);
+  document.getElementById("c-10y").textContent = pct(last["10Y"]) + "%";
+  if (prev) {
+    const chg = (last["10Y"] - prev["10Y"]).toFixed(3);
+    const el = document.getElementById("c-10y-chg");
+    el.textContent = "较上一交易日 " + (chg > 0 ? "↑" : chg < 0 ? "↓" : "→") + " " + Math.abs(chg) + "bp";
+    el.className = "sub " + (chg > 0 ? "pos" : chg < 0 ? "neg" : "");
+  }
+  const sp = +(last["10Y-1Y利差(bp)"]).toFixed(1);
+  document.getElementById("c-spread").textContent = sp;
+  const spreads = D.map(r => +r["10Y-1Y利差(bp)"]);
+  const rank = spreads.filter(x => x <= sp).length / spreads.length * 100;
+  document.getElementById("c-pct").textContent = rank.toFixed(0) + "%";
+}
+
+// 图1：期限结构曲线（最近60日，每日一条线）
+const recent = D.slice(-60);
+const curveX = tenorKeys;
+const series = recent.map(r => ({ name: fmtDate(r["日期"]), type: "line", data: tenorKeys.map(k => +r[k]), symbolSize: 3, lineStyle: { width: 1 }, emphasis: { focus: "series" } }));
+series[series.length-1].lineStyle = { width: 3, color: "#c62828" };
+series[series.length-1].symbolSize = 6;
+echarts.init(document.getElementById("chart-curve")).setOption({
+  tooltip: { trigger: "item", valueFormatter: v => v + "%" },
+  legend: { type: "scroll", bottom: 0, textStyle: { fontSize: 10 } },
+  grid: { left: 50, right: 20, top: 20, bottom: 70 },
+  xAxis: { type: "category", data: curveX, name: "期限" },
+  yAxis: { type: "value", name: "收益率(%)" },
+  series
+});
+
+// 图2：利差时序
+echarts.init(document.getElementById("chart-spread")).setOption({
+  tooltip: { trigger: "axis" },
+  grid: { left: 50, right: 20, top: 20, bottom: 40 },
+  xAxis: { type: "category", data: dates },
+  yAxis: { type: "value", name: "利差(bp)" },
+  dataZoom: [{ type: "inside" }, { type: "slider", height: 18, bottom: 6 }],
+  series: [{ name: "10Y-1Y利差", type: "line", data: D.map(r => +(+r["10Y-1Y利差(bp)"]).toFixed(1)), showSymbol: false, lineStyle: { width: 2, color: "#1565c0" }, areaStyle: { opacity: .08 } }]
+});
+</script>
+</body>
+</html>
