@@ -21,26 +21,20 @@
 <div class="container">
 
   <div class="panel">
-    <h2>分开下载（五个独立包，各自只含对应内容）</h2>
+    <h2>分开下载（五个独立目录，不含压缩包，逐个文件直接下载）</h2>
     <table>
-      <tr><th>序号</th><th>压缩包</th><th>包内文件</th><th>下载</th></tr>
-      <tr><td>1</td><td>01-代码</td><td>fetch_data.py、style.css、使用说明.txt</td><td><a class="dl" href="dist/01-代码.zip" download>下载 代码.zip</a></td></tr>
-      <tr><td>2</td><td>02-README</td><td>README.md、readme.html、使用说明.txt</td><td><a class="dl" href="dist/02-README.zip" download>下载 README.zip</a></td></tr>
-      <tr><td>3</td><td>03-数据</td><td>china_treasury_yields.csv、data.js、字段说明.txt</td><td><a class="dl" href="dist/03-数据.zip" download>下载 数据.zip</a></td></tr>
-      <tr><td>4</td><td>04-链接</td><td>links.html、submission-links.md、使用说明.txt</td><td><a class="dl" href="dist/04-链接.zip" download>下载 链接.zip</a></td></tr>
-      <tr><td>5</td><td>05-嵌套包</td><td>完整项目（分层目录，含上述四项 + 页面 + 过程文档）</td><td><a class="dl" href="dist/05-嵌套包.zip" download>下载 嵌套包.zip</a></td></tr>
+      <tr><th>序号</th><th>目录</th><th>文件（点击直接下载/打开）</th></tr>
+      <tr><td>1</td><td>01-代码</td><td><a href="scripts/fetch_data.py" download>fetch_data.py</a> · <a href="assets/style.css" download>style.css</a></td></tr>
+      <tr><td>2</td><td>02-README</td><td><a href="README.md" download>README.md</a> · <a href="readme.html">readme.html</a></td></tr>
+      <tr><td>3</td><td>03-数据</td><td><a href="data/china_treasury_yields.csv" download>china_treasury_yields.csv</a> · <a href="data/data.js" download>data.js</a></td></tr>
+      <tr><td>4</td><td>04-链接</td><td><a href="links.html">links.html</a> · <a href="docs/submission-links.md" download>submission-links.md</a></td></tr>
+      <tr><td>5</td><td>05-嵌套包</td><td>完整项目目录（含上述四项 + 页面 + 过程文档），见下方结构说明</td></tr>
     </table>
-    <div class="note">五个包可单独提交，也可只交一个【05-嵌套包】（内含其余四项）。</div>
+    <div class="note">五个部分以独立目录形式提交，互不打包：01–04 为单一部分，05 为嵌套目录（内含其余四项）。</div>
   </div>
 
   <div class="panel">
-    <h2>整包下载</h2>
-    <p><a class="dl" href="dist/treasury-yield-dashboard-v0.1.3.zip" download>⬇ 下载完整项目（treasury-yield-dashboard-v0.1.3.zip）</a></p>
-    <p>解压后即得完整可运行项目；运行 <code>python scripts/fetch_data.py</code> 可刷新数据，双击 <code>index.html</code> 即可查看看板。</p>
-  </div>
-
-  <div class="panel">
-    <h2>包内结构（三层嵌套）</h2>
+    <h2>嵌套目录结构（05-嵌套包，不压缩）</h2>
 <pre>treasury-yield-dashboard-v0.1.3/
 ├── 01-代码/                     ← 第一层：代码
 │   ├── scripts/fetch_data.py
@@ -62,7 +56,7 @@
 ├── docs/                        ← 过程文档
 │   ├── benchmark.md   weekly-log.md   process-evidence.md
 └── CHANGELOG.md · README.md · requirements.txt</pre>
-    <div class="note">"嵌套包"指一个包内含分层子目录（代码 / README / 数据 / 链接 / 嵌套说明 / 页面 / 文档），老师解压后可按目录逐项核验，无需在多个压缩包之间来回查找。</div>
+    <div class="note">"嵌套包"指一个目录内含分层子目录（代码 / README / 数据 / 链接 / 嵌套说明 / 页面 / 文档），老师直接打开即可按目录逐项核验，无需解压。</div>
   </div>
 
   <div class="panel">
