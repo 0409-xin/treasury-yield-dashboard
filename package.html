@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嵌套包 · 中国国债收益率曲线看板</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>嵌套包</h1>
+  <p>完整项目打包下载 · 含代码、数据、文档与过程证据 · v0.1.3</p>
+  <nav>
+    <a href="code.html">代码</a>
+    <a href="readme.html">README</a>
+    <a href="index.html">数据</a>
+    <a href="links.html">链接</a>
+    <a href="package.html" class="active">嵌套包</a>
+  </nav>
+</header>
+<div class="container">
+
+  <div class="panel">
+    <h2>下载</h2>
+    <p><a class="dl" href="dist/treasury-yield-dashboard-v0.1.3.zip" download>⬇ 下载嵌套包（treasury-yield-dashboard-v0.1.3.zip）</a></p>
+    <p>解压后即得完整可运行项目；运行 <code>python scripts/fetch_data.py</code> 可刷新数据，双击 <code>index.html</code> 即可查看看板。</p>
+  </div>
+
+  <div class="panel">
+    <h2>包内结构（三层嵌套）</h2>
+<pre>treasury-yield-dashboard-v0.1.3/
+├── 01-代码/                     ← 第一层：代码
+│   ├── scripts/fetch_data.py
+│   └── assets/style.css
+├── 02-README/
+│   └── README.md · readme.html
+├── 03-数据/                     ← 第二层：数据
+│   ├── china_treasury_yields.csv
+│   └── data.js
+├── 04-链接/
+│   ├── links.html
+│   └── submission-links.md
+├── 05-嵌套包/                   ← 第三层：嵌套（本包说明与清单）
+│   ├── PACKAGE.md
+│   └── 文件清单.txt
+├── 06-页面/                     ← 站点页面（五个独立页 + 证据页）
+│   ├── index.html  code.html  readme.html  links.html  package.html
+│   └── evidence.html
+├── docs/                        ← 过程文档
+│   ├── benchmark.md   weekly-log.md   process-evidence.md
+└── CHANGELOG.md · README.md · requirements.txt</pre>
+    <div class="note">"嵌套包"指一个包内含分层子目录（代码 / README / 数据 / 链接 / 嵌套说明 / 页面 / 文档），老师解压后可按目录逐项核验，无需在多个压缩包之间来回查找。</div>
+  </div>
+
+  <div class="panel">
+    <h2>包内容清单</h2>
+    <table>
+      <tr><th>序号</th><th>内容</th><th>对应提交要求</th><th>文件</th></tr>
+      <tr><td>1</td><td>代码</td><td>项目原型（可运行、可复现）</td><td>scripts/fetch_data.py、assets/style.css</td></tr>
+      <tr><td>2</td><td>README</td><td>操作说明</td><td>README.md、readme.html</td></tr>
+      <tr><td>3</td><td>数据</td><td>数据存放路径与字段说明</td><td>china_treasury_yields.csv、data.js</td></tr>
+      <tr><td>4</td><td>链接</td><td>项目访问路径</td><td>links.html、submission-links.md</td></tr>
+      <tr><td>5</td><td>嵌套包说明</td><td>打包与清单</td><td>PACKAGE.md、文件清单.txt</td></tr>
+      <tr><td>6</td><td>页面</td><td>可访问原型（网页）</td><td>index/code/readme/links/package/evidence.html</td></tr>
+      <tr><td>7</td><td>过程证据</td><td>知识点依据 / 工具记录 / 输入输出 / 版本说明</td><td>process-evidence.md、evidence.html、CHANGELOG.md、weekly-log.md</td></tr>
+      <tr><td>8</td><td>行业对标</td><td>对标对象链接与差距分析</td><td>benchmark.md</td></tr>
+    </table>
+  </div>
+
+</div>
+<footer>嵌套包 v0.1.3 · 打包日期 2026-10-28 · 完整项目 treasury-yield-dashboard</footer>
+</body>
+</html>

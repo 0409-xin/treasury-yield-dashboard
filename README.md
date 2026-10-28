@@ -19,7 +19,13 @@ python scripts/fetch_data.py   # 抓取最新数据（零依赖，仅标准库�
 
 ```
 treasury-yield-dashboard/
-├── index.html                  # 看板（期限结构曲线 + 10Y-1Y 利差 + 分位数）
+├── index.html                  # 数据看板（期限结构曲线 + 利差 + 数据集概览）
+├── code.html                   # 代码页：结构、核心脚本、Git 提交记录
+├── readme.html                 # README 页
+├── links.html                  # 链接页：访问路径 + 对标对象
+├── package.html                # 嵌套包页（下载完整项目包）
+├── assets/style.css            # 站点样式
+├── dist/*.zip                  # 嵌套包（分层目录打包）
 ├── scripts/fetch_data.py       # 数据抓取脚本（AkShare → 中债收益率曲线）
 ├── data/china_treasury_yields.csv  # 日度收益率数据集
 ├── evidence.html               # 过程证据页（六类证据，可在线访问）

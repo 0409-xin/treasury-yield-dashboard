@@ -36,6 +36,15 @@
 - 看板升级为五标签页站点：代码 / README / 数据 / 链接 / 证据包（图表移入"数据"标签页，新增数据集统计概览与 CSV 下载）
 - "链接"标签页内置 GitHub Pages 开启步骤与对标对象链接；"证据包"标签页为过程证据六类摘要
 
+## [v0.1.3] - 2026-10-28
+
+### Changed
+- 站点拆分为**独立页面**，五个部分互不混排：`code.html`（代码）、`readme.html`（README）、`index.html`（数据看板）、`links.html`（链接）、`package.html`（嵌套包），共用 `assets/style.css` 与统一导航
+- 新增**嵌套包**：`dist/treasury-yield-dashboard-v0.1.3.zip`，内部分层目录（01-代码 / 02-README / 03-数据 / 04-链接 / 05-嵌套包 / 06-页面 / docs），含 PACKAGE.md 与自动生成的文件清单.txt
+
+### Removed
+- 单页五标签结构（原 index.html 的 tab 切换）
+
 ## [Unreleased] 计划中
 - v0.2.0：利差历史分位数模块、GitHub Pages 部署
 - v0.3.0：宏观指标联动图（CPI/社融/政策利率）

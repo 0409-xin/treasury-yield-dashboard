@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>链接 · 中国国债收益率曲线看板</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>链接</h1>
+  <p>项目访问路径与行业对标对象 · v0.1.3</p>
+  <nav>
+    <a href="code.html">代码</a>
+    <a href="readme.html">README</a>
+    <a href="index.html">数据</a>
+    <a href="links.html" class="active">链接</a>
+    <a href="package.html">嵌套包</a>
+  </nav>
+</header>
+<div class="container">
+
+  <div class="panel">
+    <h2>项目访问路径（提交清单第 1 项）</h2>
+    <table>
+      <tr><th>项目</th><th>路径</th></tr>
+      <tr><td>代码仓库（本地）</td><td><code>treasury-yield-dashboard/</code>（git 初始化，8 次功能粒度提交）</td></tr>
+      <tr><td>代码仓库（GitHub，待填写）</td><td><code>https://github.com/&lt;用户名&gt;/treasury-yield-dashboard</code></td></tr>
+      <tr><td>在线看板（GitHub Pages，待填写）</td><td><code>https://&lt;用户名&gt;.github.io/treasury-yield-dashboard/</code></td></tr>
+      <tr><td>数据看板</td><td><a href="index.html">index.html</a></td></tr>
+      <tr><td>数据集</td><td><a href="data/china_treasury_yields.csv" download>data/china_treasury_yields.csv</a></td></tr>
+      <tr><td>过程证据</td><td><a href="evidence.html">evidence.html</a> · <a href="docs/process-evidence.md">docs/process-evidence.md</a></td></tr>
+      <tr><td>项目周报</td><td><a href="docs/weekly-log.md">docs/weekly-log.md</a></td></tr>
+      <tr><td>版本日志</td><td><a href="CHANGELOG.md">CHANGELOG.md</a></td></tr>
+      <tr><td>嵌套包下载</td><td><a href="package.html">package.html</a>（含 zip）</td></tr>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>GitHub Pages 开启步骤（操作说明）</h2>
+    <ol>
+      <li>在 GitHub 新建公开仓库 <code>treasury-yield-dashboard</code>；</li>
+      <li>本地执行 <code>git remote add origin &lt;仓库地址&gt;</code> 与 <code>git push -u origin main</code>；</li>
+      <li>仓库 Settings → Pages → Source 选 <code>main</code> 分支根目录 → Save；</li>
+      <li>约 1 分钟后访问 Pages 地址，即为公开在线看板。</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>行业对标对象（提交清单第 3 项）</h2>
+    <table>
+      <tr><th>对标对象</th><th>链接</th><th>核心功能</th><th>关键差距</th></tr>
+      <tr><td>中国债券信息网（中债估值）</td><td><a href="https://yield.chinabond.com.cn" target="_blank">yield.chinabond.com.cn</a></td><td>全品种国债收益率曲线与逐日官方估值</td><td>数据广度、官方权威性</td></tr>
+      <tr><td>英为财情 Investing.com</td><td><a href="https://cn.investing.com" target="_blank">cn.investing.com</a></td><td>多国收益率对比、长周期回溯</td><td>历史回溯长度、多市场对比</td></tr>
+      <tr><td>中金公司固收研究</td><td><a href="https://research.cicc.com" target="_blank">research.cicc.com</a></td><td>曲线深度解读与策略分析</td><td>政策解读、一线信息</td></tr>
+      <tr><td>集思录</td><td><a href="https://www.jisilu.cn" target="_blank">www.jisilu.cn</a></td><td>个人投资者债券工具与估值百分位</td><td>工具化程度（信号、预警）</td></tr>
+    </table>
+    <p>完整差距诊断（5 维度、原因与优先级）：<a href="docs/benchmark.md">docs/benchmark.md</a></p>
+  </div>
+
+  <div class="panel">
+    <h2>数据源链接</h2>
+    <ul>
+      <li>本项目接口：<code>https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_WEB_TREASURYYIELD</code></li>
+      <li>权威口径核对：<a href="https://yield.chinabond.com.cn" target="_blank">中国债券信息网收益率曲线</a></li>
+    </ul>
+  </div>
+
+</div>
+<footer>中国国债收益率曲线看板 · 2026 秋 · 金融市场与金融机构期中持续项目</footer>
+</body>
+</html>
