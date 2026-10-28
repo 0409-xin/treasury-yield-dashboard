@@ -10,9 +10,8 @@
 ## 快速开始
 
 ```bash
-pip install -r requirements.txt
-python scripts/fetch_data.py   # 抓取最新数据，写入 data/
-# 用浏览器打开 index.html，或：
+python scripts/fetch_data.py   # 抓取最新数据（零依赖，仅标准库），写入 data/
+# 用浏览器直接打开 index.html 即可（数据经 data.js 加载），或：
 #   python -m http.server 8000  →  http://localhost:8000
 ```
 
@@ -33,10 +32,10 @@ treasury-yield-dashboard/
 
 ## 数据说明
 
-- 数据来源：中国债券信息网中债国债收益率曲线（CMT），经 AkShare `bond_china_yield` 接口获取。
-- 字段：日期、1Y、2Y、5Y、10Y、30Y（单位 %）、10Y-1Y利差（单位 bp）。
-- 更新频率：每日运行 `fetch_data.py` 追加最新数据。
-- 使用边界：数据仅用于学习与研究，不构成投资建议；以中债官网为最终权威口径。
+- 数据来源：东方财富公开数据接口（RPTA_WEB_TREASURYYIELD），字段口径为中债国债收益率曲线（CMT）；最终权威口径以中国债券信息网官网为准。
+- 字段：日期、1Y、2Y、5Y、10Y（单位 %）、10Y-1Y利差（单位 bp）；历史覆盖 1990 年代至今全部日度数据（9300+ 行）。
+- 技术说明：抓取脚本仅用 Python 标准库（urllib），零第三方依赖，clone 后无需安装任何包即可运行。30Y 期限数据源待接入（v0.2 计划）。
+- 使用边界：数据仅用于学习与研究，不构成投资建议。
 
 ## 课程知识点依据
 
