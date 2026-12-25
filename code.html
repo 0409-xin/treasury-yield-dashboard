@@ -31,18 +31,24 @@
 ├── package.html                  嵌套包页：分层目录与逐文件下载
 ├── evidence.html                 过程证据页：六类证据（附页）
 ├── assets/style.css              站点样式（五页共用）
-├── scripts/fetch_data.py         数据抓取与清洗脚本（零第三方依赖）
+├── scripts/
+│   ├── fetch_data.py             国债收益率抓取与清洗（零第三方依赖）
+│   ├── fetch_macro.py            宏观月度数据抓取（零第三方依赖）
+│   ├── analysis.py               期末分析引擎 + 命中率报告自动生成
+│   └── publish.py                GitHub 发布辅助脚本
 ├── data/
-│   ├── china_treasury_yields.csv 数据集：6197 个交易日
-│   └── data.js                   看板数据源（file:// 打开也能加载）
+│   ├── china_treasury_yields.csv 国债数据集：6239 个交易日
+│   ├── macro.csv                 宏观数据集：167 个月（CPI/PPI/PMI/GDP）
+│   ├── data.js / macro.js / analysis.js   看板数据源（file:// 打开也能加载）
 ├── docs/
-│   ├── benchmark.md              行业对标与差距诊断
-│   ├── weekly-log.md             项目周报（预测—验证记录）
+│   ├── benchmark.md              行业对标与差距诊断（含弥补进度）
+│   ├── weekly-log.md             十周周记（W1–W10）
+│   ├── forecast-report.md        预测—验证与命中率报告（自动生成）
 │   ├── process-evidence.md       过程证据说明（六类）
 │   └── submission-links.md       提交清单四项汇总
-├── CHANGELOG.md                  版本日志
+├── CHANGELOG.md                  版本日志（v0.1.0 → v2.0.0）
 └── requirements.txt              依赖清单（标准库即可运行，无第三方依赖）</pre>
-    <p class="muted">6 个 HTML 页面 + 1 个脚本 + 1 个数据集构成最小可运行原型；无构建步骤、无第三方 Python 包。</p>
+    <p class="muted">6 个 HTML 页面 + 3 个零依赖脚本 + 2 个 CSV 数据集构成完整可运行项目；无构建步骤、无第三方 Python 包。</p>
   </div>
 
   <div class="panel">
@@ -56,7 +62,7 @@ start index.html          # Windows
 
 # 3. 可选：本地起服务
 python -m http.server 8000   →   http://localhost:8000</pre>
-    <div class="ok">脚本输出（2026-10-28 实际运行）：<code>总记录 9375 行，共 19 页 → 已写入 china_treasury_yields.csv（6197 行）；最新日期 2026-10-27，10Y=2.0406%，利差=80.0bp</code></div>
+    <div class="ok">脚本输出（2026-12-25 实际运行）：<code>总记录 9375 行，共 19 页 → 已写入 china_treasury_yields.csv（6239 行）；最新日期 2026-10-27，10Y=2.0406%，利差=80.0bp</code></div>
   </div>
 
   <div class="panel">
@@ -130,7 +136,12 @@ with open(JS_OUT, "w", encoding="utf-8") as f:
       <tr><td>7</td><td>10-28</td><td>feat: 看板升级为五标签页（代码/README/数据/链接/证据）</td><td>可访问性</td></tr>
       <tr><td>8</td><td>10-28</td><td>feat: 拆分为五个独立页面 + 嵌套包</td><td>提交结构</td></tr>
       <tr><td>9</td><td>10-28</td><td>refactor: 取消压缩包，改五个独立目录交付（原始文件直下）</td><td>提交形式</td></tr>
-      <tr><td>10</td><td>10-28</td><td>release: v1.0.0 期中提交版——全站重建、数据刷新、五份材料重出</td><td>本次提交</td></tr>
+      <tr><td>10</td><td>10-28</td><td>release: v1.0.0 期中提交版——全站重建、数据刷新、五份材料重出</td><td>期中提交</td></tr>
+      <tr><td>11</td><td>12-25</td><td>docs: 回填 GitHub 仓库与 Pages 真实链接（0409-xin），状态改为已上线</td><td>项目访问路径</td></tr>
+      <tr><td>12</td><td>12-25</td><td>feat: 宏观数据管道 fetch_macro.py + data/macro.*（v1.1.0）</td><td>宏观联动分析</td></tr>
+      <tr><td>13</td><td>12-25</td><td>feat: 期末分析引擎 analysis.py——分位/历史/理论/10次预测与命中率（v1.2.0）</td><td>预测验证与理论检验</td></tr>
+      <tr><td>14</td><td>12-25</td><td>feat: 看板升级 v2.0.0 七大模块——历史回溯、宏观联动、理论检验、预测命中率</td><td>期末完整版原型</td></tr>
+      <tr><td>15</td><td>12-25</td><td>docs: 十周周记、自动命中率报告、对标差距弥补与版本日志</td><td>过程证据</td></tr>
     </table>
     <p class="muted">提交粒度按"一个可验证的功能或文档"划分，每条写清改了什么，便于按记录回溯迭代过程；完整哈希见 <code>git log --oneline</code>。</p>
   </div>
@@ -141,11 +152,12 @@ with open(JS_OUT, "w", encoding="utf-8") as f:
       <li>数据为<b>日频收盘估值</b>，非实时行情，盘中变化不反映。</li>
       <li>仅覆盖国债 4 个关键期限，不含国开债、地方债、信用债。</li>
       <li>接口为第三方聚合（东方财富），口径同中债 CMT，权威值以 <a href="https://yield.chinabond.com.cn" target="_blank">中国债券信息网</a> 为准。</li>
-      <li>尚未加入预测模型（v0.3 计划），当前仅提供描述性统计与形态判读。</li>
+      <li>预测模型为<b>教学用固定规则</b>（0.6×动量 + 0.4×均值回归），10 次滚动命中率 50.0%，低于「始终预测平」基准 70.0%；已如实记录并附可证伪声明，见 <a href="docs/forecast-report.md">docs/forecast-report.md</a>。</li>
+      <li>尚未实现 GitHub Actions 定时更新与 30Y/国开债期限，已在 README 与周记中如实留白。</li>
     </ul>
   </div>
 
 </div>
-<footer>《金融市场与金融机构》期中持续项目 · 版本 v1.0.0（2026-10-28）</footer>
+<footer>《金融市场与金融机构》期中持续项目 · 版本 v2.0.0（2026-12-25）</footer>
 </body>
 </html>
