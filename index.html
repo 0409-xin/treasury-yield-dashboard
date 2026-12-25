@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>数据 · 中国国债收益率曲线看板</title>
+<title>数据 · 中国国债收益率曲线看板（期末完整版）</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <script src="data/data.js"></script>
+<script src="data/macro.js"></script>
+<script src="data/analysis.js"></script>
 </head>
 <body>
 <header>
   <h1>中国国债收益率曲线看板</h1>
-  <p>数据源：东方财富公开接口（中债国债收益率曲线 CMT 口径）· 数据截至 2026-10-27 · 仅供学习研究，不构成投资建议</p>
+  <p>数据源：东方财富公开接口（中债国债收益率曲线 CMT 口径 + 国家统计局宏观口径）· 期末完整版 v2.0.0 · 仅供学习研究，不构成投资建议</p>
   <nav>
     <a href="code.html">代码</a>
     <a href="readme.html">README</a>
@@ -24,70 +26,128 @@
 <div class="container">
 
   <div class="cards">
-    <div class="card"><div class="label">最新数据日</div><div class="value" id="c-date">2026-10-27</div><div class="sub">6197 个有效交易日</div></div>
-    <div class="card"><div class="label">10 年期收益率</div><div class="value" id="c-10y">2.0406%</div><div class="sub" id="c-10y-chg">较上一交易日 —</div></div>
-    <div class="card"><div class="label">10Y − 1Y 利差</div><div class="value" id="c-spread">80.0</div><div class="sub">单位：bp</div></div>
-    <div class="card"><div class="label">利差历史分位</div><div class="value" id="c-pct">18.2%</div><div class="sub">2002 年以来 · 偏平坦</div></div>
+    <div class="card"><div class="label">最新数据日</div><div class="value" id="c-date">—</div><div class="sub" id="c-rows">—</div></div>
+    <div class="card"><div class="label">10 年期收益率</div><div class="value" id="c-10y">—</div><div class="sub" id="c-10y-chg">—</div></div>
+    <div class="card"><div class="label">10Y − 1Y 利差</div><div class="value" id="c-spread">—</div><div class="sub">单位：bp</div></div>
+    <div class="card"><div class="label">利差历史分位</div><div class="value" id="c-pct">—</div><div class="sub" id="c-pct-sub">2002 年以来</div></div>
   </div>
 
   <div class="panel">
-    <h2>期限结构曲线（近 60 个交易日）</h2>
+    <h2>一、期限结构曲线与利差走势</h2>
+    <h3>期限结构曲线（近 60 个交易日）</h3>
     <div id="chart-curve" class="chart"></div>
-    <div class="note">读法：每条线是一个交易日的 1Y→10Y 曲线，红色加粗为最新一日。曲线越陡，长端相对短端的补偿越高；曲线平坦化通常对应市场对增长/通胀预期偏弱或短端资金偏紧。</div>
-  </div>
-
-  <div class="panel">
-    <h2>10Y − 1Y 利差走势（bp，2002 年至今）</h2>
+    <div class="note">读法：每条线是一个交易日的 1Y→10Y 曲线，红色加粗为最新一日。曲线越陡，长端相对短端的补偿越高；平坦化通常对应增长/通胀预期偏弱或短端资金偏紧。</div>
+    <h3>10Y − 1Y 利差走势（bp，2002 年至今）</h3>
     <div id="chart-spread" class="chart"></div>
-    <div class="note">当前 80.0bp 处于历史 18.2% 分位（均值 115.9bp、中位数 105.4bp、区间 −175.8～650.8bp）。2002–2005 年曾出现 39 个倒挂交易日（最低 −175.8bp），此后未再倒挂。</div>
+    <div class="note" id="spread-note">分位数判据见下表；2002–2005 年曾出现倒挂，此后未再倒挂。</div>
   </div>
 
   <div class="panel">
-    <h2>最新五个交易日</h2>
-    <table>
-      <tr><th>日期</th><th>1Y (%)</th><th>2Y (%)</th><th>5Y (%)</th><th>10Y (%)</th><th>10Y−1Y 利差 (bp)</th></tr>
-      <tr><td>2026-10-21</td><td>1.2497</td><td>1.3557</td><td>1.6412</td><td>2.0630</td><td>81.3</td></tr>
-      <tr><td>2026-10-22</td><td>1.2460</td><td>1.3532</td><td>1.6414</td><td>2.0640</td><td>81.8</td></tr>
-      <tr><td>2026-10-23</td><td>1.2452</td><td>1.3532</td><td>1.6400</td><td>2.0675</td><td>82.2</td></tr>
-      <tr><td>2026-10-26</td><td>1.2428</td><td>1.3532</td><td>1.6376</td><td>2.0622</td><td>81.9</td></tr>
-      <tr><td>2026-10-27</td><td>1.2403</td><td>1.3487</td><td>1.6258</td><td>2.0406</td><td>80.0</td></tr>
+    <h2>二、多窗口利差分位数对比</h2>
+    <table id="tbl-pct"><tr><th>回溯窗口</th><th>样本数</th><th>利差均值</th><th>利差中位数</th><th>当前利差分位</th><th>当前 10Y 分位</th></tr></table>
+    <div class="note">弥补对标差距「历史回溯」第一步：同一利差在不同回溯窗口下分位差异显著（长期均值易被 2002–2005 极值拉动），因此同时给出全样本、近 5 年、近 1 年三个参照系。</div>
+  </div>
+
+  <div class="panel">
+    <h2>三、历史回溯（弥补对标关键差距 ①）</h2>
+    <h3>任意区间查询</h3>
+    <div class="query-bar">
+      <label>起始日期 <input type="date" id="q-start" value="2019-01-01"></label>
+      <label>结束日期 <input type="date" id="q-end" value="2026-12-24"></label>
+      <button type="button" id="q-btn">查询区间</button>
+      <span class="muted" id="q-result">选择区间后点击查询</span>
+    </div>
+    <div id="chart-history" class="chart"></div>
+    <h3>七个关键历史阶段复盘（教材解释）</h3>
+    <table id="tbl-stages">
+      <tr><th>阶段</th><th>区间</th><th>10Y 起→止</th><th>10Y 变动</th><th>利差均值</th><th>利差区间</th><th>教材解释</th></tr>
     </table>
-    <p class="muted">近 5 个交易日 10Y 累计下行 2.24bp、1Y 下行 0.94bp，利差收窄 1.3bp——属于窄幅震荡，尚无方向性突破。</p>
+    <div class="note">此模块对标中国债券信息网「历史曲线回溯」，虽只有 4 个期限，但附教材知识点解释与阶段统计，定位为"可解释的历史回溯"。</div>
   </div>
 
   <div class="panel">
-    <h2>数据集概览</h2>
+    <h2>四、宏观驱动分析（弥补对标关键差距 ②）</h2>
+    <p class="muted" id="macro-desc">将月度 10Y 国债收益率与国家统计局 CPI/PPI/PMI/GDP 对齐，检验教材第四章的费雪效应与商业周期框架。</p>
+    <h3>10Y 收益率 vs CPI 当月同比（费雪效应）</h3>
+    <div id="chart-cpi" class="chart"></div>
+    <h3>10Y 收益率 vs 制造业 PMI（商业周期）</h3>
+    <div id="chart-pmi" class="chart"></div>
+    <h3>相关性与 OLS 回归结果</h3>
+    <table id="tbl-macro">
+      <tr><th>窗口</th><th>宏观变量</th><th>样本月数</th><th>相关系数</th><th>OLS 斜率 β</th><th>t 值</th><th>R²</th><th>含义</th></tr>
+    </table>
+    <div class="note">对应第四章第三节「费雪效应：名义利率 ≈ 实际利率 + 预期通胀」与第四节「商业周期与利率」。宏观数据为月度、国债数据取当月最后一个交易日，且均不带未来信息（CPI/PMI 于次月公布，看板仅作同期联动检验，不作实时交易信号）。</div>
+  </div>
+
+  <div class="panel">
+    <h2>五、期限结构理论检验（第五章第三节）</h2>
+    <table id="tbl-theory">
+      <tr><th>理论</th><th>教材依据</th><th>检验设计</th><th>实证结果</th><th>判读</th></tr>
+    </table>
+    <div class="note">四项检验全部由 <code>python scripts/analysis.py</code> 从真实数据计算，可一键复现；未通过或解释力有限的结果同样如实呈现。</div>
+  </div>
+
+  <div class="panel">
+    <h2>六、预测—验证循环与命中率报告</h2>
+    <div class="cards" id="forecast-cards"></div>
+    <h3>事前固定规则（无未来函数）</h3>
+    <div class="note" id="forecast-rule"></div>
+    <h3>十周滚动预测—验证明细（10 次，含偏差归因）</h3>
+    <table id="tbl-forecast">
+      <tr><th>周次</th><th>预测日</th><th>当日10Y</th><th>利差分位</th><th>20日动量</th><th>252日偏离</th><th>预测</th><th>验证日</th><th>实际变动</th><th>实际</th><th>命中</th><th>偏差归因（数据层面）</th></tr>
+    </table>
+    <div class="note" id="forecast-note"></div>
+  </div>
+
+  <div class="panel">
+    <h2>七、最新五个交易日与数据集概览</h2>
+    <table id="tbl-recent">
+      <tr><th>日期</th><th>1Y (%)</th><th>2Y (%)</th><th>5Y (%)</th><th>10Y (%)</th><th>10Y−1Y 利差 (bp)</th></tr>
+    </table>
     <table>
       <tr><th>项目</th><th>内容</th></tr>
-      <tr><td>有效样本</td><td><span id="d-rows">6197</span> 个交易日（已剔除 1Y/10Y 缺失记录）</td></tr>
-      <tr><td>样本区间</td><td><span id="d-range">2002-01-04 — 2026-10-27</span></td></tr>
-      <tr><td>字段</td><td>日期、1Y、2Y、5Y、10Y（单位 %）、10Y-1Y利差（单位 bp）</td></tr>
-      <tr><td>利差统计</td><td><span id="d-spread-stat">均值 115.9 / 最小 −175.8 / 最大 650.8 bp</span></td></tr>
-      <tr><td>10Y 统计</td><td><span id="d-10y-stat">均值 3.72% / 最小 0.06% / 最大 10.54%</span></td></tr>
-      <tr><td>最新分位</td><td>10Y 处于历史 2.9% 分位，1Y 处于 1.9% 分位（绝对水平处于历史极低位）</td></tr>
-      <tr><td>年度均值（利差）</td><td>2022 年 100.7bp · 2023 年 75.9bp · 2024 年 71.5bp · 2025 年 59.7bp · 2026 年至今 93.4bp</td></tr>
-      <tr><td>数据下载</td><td><a class="dl" href="data/china_treasury_yields.csv" download>⬇ china_treasury_yields.csv</a><span class="muted">utf-8-sig 编码，Excel 可直接打开</span></td></tr>
+      <tr><td>有效样本</td><td><span id="d-rows">—</span> 个交易日（已剔除 1Y/10Y 缺失记录）</td></tr>
+      <tr><td>样本区间</td><td><span id="d-range">—</span></td></tr>
+      <tr><td>国债字段</td><td>日期、1Y、2Y、5Y、10Y（单位 %）、10Y-1Y利差（单位 bp）</td></tr>
+      <tr><td>宏观字段</td><td>月份、CPI同比、PPI同比、制造业PMI、GDP累计同比（2013-01 起，国家统计局口径）</td></tr>
+      <tr><td>利差统计</td><td><span id="d-spread-stat">—</span></td></tr>
+      <tr><td>10Y 统计</td><td><span id="d-10y-stat">—</span></td></tr>
+      <tr><td>数据下载</td><td>
+        <a class="dl" href="data/china_treasury_yields.csv" download>⬇ 国债收益率 CSV</a>
+        <a class="dl" href="data/macro.csv" download>⬇ 宏观数据 CSV</a>
+      </td></tr>
     </table>
-    <div class="note">口径说明：早期样本（2002–2005）利差波动极大，均值易被极值拉动，因此本看板以<b>分位数</b>而非均值作为主判据。所有数值均可由 <code>python scripts/fetch_data.py</code> 复现。</div>
+    <div class="note">口径说明：早期样本（2002–2005）利差波动极大，均值易被极值拉动，因此以<b>分位数</b>而非均值作为主判据。全部数值可由 <code>python scripts/fetch_data.py && python scripts/fetch_macro.py && python scripts/analysis.py</code> 复现。</div>
   </div>
 
 </div>
 
 <footer>
   课程依据：《金融市场与金融机构》（第十版）第四章 利率变动 · 第五章 风险与期限结构 · 第一章 1.5 节 数据实操<br>
-  版本 v1.0.0（期中提交版）· 版本记录见 CHANGELOG.md
+  版本 v2.0.0（期末拟展示完整版）· 十周周记见 docs/weekly-log.md · 版本记录见 CHANGELOG.md
 </footer>
 
 <script>
 const D = window.YIELD_DATA || [];
-const pct = v => v === null || v === undefined ? null : (+v).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+const A = window.ANALYSIS_DATA || {};
+const M = window.MACRO_DATA || [];
+const fmt = (v, n=2) => (v === null || v === undefined || isNaN(+v)) ? "—" : (+v).toFixed(n);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const dates = D.map(r => String(r["日期"]).replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3"));
 const tenorKeys = ["1Y","2Y","5Y","10Y"];
+const charts = [];
+function mk(id, option) {
+  const el = document.getElementById(id);
+  if (!el || typeof echarts === "undefined") return;
+  const c = echarts.init(el); c.setOption(option); charts.push(c);
+}
 
+// 顶部卡片与概览
 if (D.length) {
   const last = D[D.length-1], prev = D[D.length-2];
   document.getElementById("c-date").textContent = dates[dates.length-1];
-  document.getElementById("c-10y").textContent = pct(last["10Y"]) + "%";
+  document.getElementById("c-rows").textContent = D.length + " 个有效交易日";
+  document.getElementById("c-10y").textContent = fmt(last["10Y"],4) + "%";
   if (prev) {
     const chg = (last["10Y"] - prev["10Y"]).toFixed(2);
     const el = document.getElementById("c-10y-chg");
@@ -97,29 +157,43 @@ if (D.length) {
   const sp = +(last["10Y-1Y利差(bp)"]).toFixed(1);
   document.getElementById("c-spread").textContent = sp.toFixed(1);
   const spreads = D.map(r => +r["10Y-1Y利差(bp)"]);
-  document.getElementById("c-pct").textContent = (spreads.filter(x => x <= sp).length / spreads.length * 100).toFixed(1) + "%";
+  const pctAll = spreads.filter(x => x <= sp).length / spreads.length * 100;
+  document.getElementById("c-pct").textContent = pctAll.toFixed(1) + "%";
+  document.getElementById("c-pct-sub").textContent = "2002 年以来 · " + (pctAll < 30 ? "偏平坦" : pctAll > 70 ? "偏陡峭" : "中性");
+  document.getElementById("spread-note").textContent =
+    "当前 " + sp.toFixed(1) + "bp 处于全样本 " + pctAll.toFixed(1) + "% 分位（均值 " +
+    fmt(A["分位数"] && A["分位数"]["全样本(2002起)"] && A["分位数"]["全样本(2002起)"]["利差均值bp"],1) +
+    "bp）。2002–2005 年曾出现倒挂，此后未再倒挂。";
+
   const t10 = D.map(r => +r["10Y"]);
   const avg = a => (a.reduce((s,x)=>s+x,0)/a.length).toFixed(2);
   document.getElementById("d-rows").textContent = D.length;
   document.getElementById("d-range").textContent = dates[0] + " — " + dates[dates.length-1];
   document.getElementById("d-spread-stat").textContent = "均值 " + avg(spreads) + " / 最小 " + Math.min(...spreads).toFixed(1) + " / 最大 " + Math.max(...spreads).toFixed(1) + " bp";
   document.getElementById("d-10y-stat").textContent = "均值 " + avg(t10) + "% / 最小 " + Math.min(...t10).toFixed(2) + "% / 最大 " + Math.max(...t10).toFixed(2) + "%";
+
+  const tblR = document.getElementById("tbl-recent");
+  D.slice(-5).forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>"+r["日期"]+"</td><td>"+fmt(r["1Y"],4)+"</td><td>"+fmt(r["2Y"],4)+
+      "</td><td>"+fmt(r["5Y"],4)+"</td><td>"+fmt(r["10Y"],4)+"</td><td>"+fmt(r["10Y-1Y利差(bp)"],1)+"</td>";
+    tblR.appendChild(tr);
+  });
 }
 
+// 1. 期限结构曲线 + 利差走势
 const recent = D.slice(-60);
-const series = recent.map(r => ({ name: String(r["日期"]), type:"line", data: tenorKeys.map(k => +r[k]), symbolSize:3, lineStyle:{width:1}, emphasis:{focus:"series"} }));
-if (series.length) { series[series.length-1].lineStyle = { width:3, color:"#c62828" }; series[series.length-1].symbolSize = 6; }
-const c1 = echarts.init(document.getElementById("chart-curve"));
-c1.setOption({
+const curveSeries = recent.map(r => ({ name: String(r["日期"]), type:"line", data: tenorKeys.map(k => +r[k]), symbolSize:3, lineStyle:{width:1}, emphasis:{focus:"series"} }));
+if (curveSeries.length) { curveSeries[curveSeries.length-1].lineStyle = { width:3, color:"#c62828" }; curveSeries[curveSeries.length-1].symbolSize = 6; }
+mk("chart-curve", {
   tooltip:{ trigger:"item", valueFormatter:v => v + "%" },
   legend:{ type:"scroll", bottom:0, textStyle:{fontSize:10} },
   grid:{ left:56, right:24, top:24, bottom:70 },
   xAxis:{ type:"category", data:tenorKeys, name:"期限", boundaryGap:false },
   yAxis:{ type:"value", name:"收益率 (%)", scale:true },
-  series
+  series: curveSeries
 });
-const c2 = echarts.init(document.getElementById("chart-spread"));
-c2.setOption({
+mk("chart-spread", {
   tooltip:{ trigger:"axis", valueFormatter:v => v + " bp" },
   grid:{ left:56, right:24, top:24, bottom:56 },
   xAxis:{ type:"category", data:dates, boundaryGap:false },
@@ -127,7 +201,153 @@ c2.setOption({
   dataZoom:[{type:"inside"},{type:"slider", height:16, bottom:8}],
   series:[{ name:"10Y-1Y 利差", type:"line", data:D.map(r => +r["10Y-1Y利差(bp)"]), showSymbol:false, lineStyle:{width:1.6, color:"#1565c0"}, areaStyle:{opacity:.08} }]
 });
-window.addEventListener("resize", () => { c1.resize(); c2.resize(); });
+
+// 2. 多窗口分位数
+if (A["分位数"]) {
+  const tbl = document.getElementById("tbl-pct");
+  Object.entries(A["分位数"]).forEach(([k,v]) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td><b>"+esc(k)+"</b><br><span class='muted'>自 "+v["起始"]+"</span></td><td>"+v["样本数"]+
+      "</td><td>"+v["利差均值bp"]+" bp</td><td>"+v["利差中位数bp"]+" bp</td><td><b>"+v["当前利差分位%"]+"%</b></td><td>"+v["当前10Y分位%"]+"%</td>";
+    tbl.appendChild(tr);
+  });
+}
+
+// 3. 历史回溯：区间查询 + 阶段复盘
+const hs = A["历史序列"] || [];
+function queryRange() {
+  const s = document.getElementById("q-start").value, e = document.getElementById("q-end").value;
+  const rows = hs.filter(x => x["日期"] >= s && x["日期"] <= e);
+  const out = document.getElementById("q-result");
+  if (!rows.length) { out.textContent = "该区间无数据，请调整日期"; return; }
+  const first = rows[0], last = rows[rows.length-1];
+  const spArr = rows.map(x => x["利差"]), tArr = rows.map(x => x["10Y"]);
+  out.textContent = "命中 " + rows.length + " 个采样点；10Y " + fmt(first["10Y"],3) + "% → " + fmt(last["10Y"],3) +
+    "%（" + fmt((last["10Y"]-first["10Y"])*100,1) + "bp）；利差均值 " + fmt(spArr.reduce((a,b)=>a+b,0)/spArr.length,1) +
+    "bp，区间 " + fmt(Math.min(...spArr),1) + "～" + fmt(Math.max(...spArr),1) + "bp";
+  // 先释放上一次查询的实例，避免重复叠加
+  for (let i = charts.length - 1; i >= 0; i--) {
+    if (charts[i].getDom() === document.getElementById("chart-history")) {
+      charts[i].dispose(); charts.splice(i, 1);
+    }
+  }
+  mk("chart-history", {
+    tooltip:{ trigger:"axis" },
+    legend:{ data:["1Y","2Y","5Y","10Y"], bottom:0 },
+    grid:{ left:56, right:56, top:30, bottom:60 },
+    xAxis:{ type:"category", data:rows.map(x=>x["日期"]), boundaryGap:false },
+    yAxis:[{ type:"value", name:"收益率 (%)", scale:true },{ type:"value", name:"利差 (bp)", scale:true }],
+    dataZoom:[{type:"inside"},{type:"slider", height:16, bottom:34}],
+    series: tenorKeys.map(k => ({ name:k, type:"line", data:rows.map(x=>x[k]), showSymbol:false, lineStyle:{width:k==="10Y"?2.4:1.3} }))
+      .concat([{ name:"10Y-1Y利差", type:"line", yAxisIndex:1, data:rows.map(x=>x["利差"]), showSymbol:false, lineStyle:{width:1.2, type:"dashed", color:"#888"} }])
+  });
+}
+document.getElementById("q-btn").addEventListener("click", queryRange);
+document.getElementById("q-end").value = (A["最新日期"] || dates[dates.length-1]);
+
+if (A["历史阶段"]) {
+  const tbl = document.getElementById("tbl-stages");
+  A["历史阶段"].forEach(s => {
+    const tr = document.createElement("tr");
+    const chg = s["10Y变动bp"], cls = chg > 0 ? "pos" : chg < 0 ? "neg" : "";
+    tr.innerHTML = "<td><b>"+esc(s["名称"])+"</b></td><td>"+s["起"]+"<br>→ "+s["止"]+"</td><td>"+
+      fmt(s["10Y起"],3)+"% → "+fmt(s["10Y止"],3)+"%</td><td class='"+cls+"'>"+(chg>0?"+":"")+fmt(chg,1)+"bp</td><td>"+
+      fmt(s["利差均值bp"],1)+"bp</td><td>"+fmt(s["利差最小bp"],1)+"～"+fmt(s["利差最大bp"],1)+"bp</td><td>"+esc(s["教材解释"])+"</td>";
+    tbl.appendChild(tr);
+  });
+}
+
+// 4. 宏观驱动分析
+const ma = A["宏观月度序列"] || [];
+if (ma.length) {
+  const ms = ma.map(x => x["月份"]);
+  mk("chart-cpi", {
+    tooltip:{ trigger:"axis" },
+    legend:{ data:["10Y 收益率","CPI 同比"], bottom:0 },
+    grid:{ left:56, right:56, top:26, bottom:56 },
+    xAxis:{ type:"category", data:ms, boundaryGap:false },
+    yAxis:[{ type:"value", name:"10Y (%)", scale:true },{ type:"value", name:"CPI 同比 (%)", scale:true }],
+    dataZoom:[{type:"inside"},{type:"slider", height:16, bottom:30}],
+    series:[
+      { name:"10Y 收益率", type:"line", data:ma.map(x=>x["10Y"]), showSymbol:false, lineStyle:{width:2, color:"#1565c0"} },
+      { name:"CPI 同比", type:"line", yAxisIndex:1, data:ma.map(x=>x["CPI同比"]), showSymbol:false, lineStyle:{width:1.5, color:"#c62828"} }
+    ]
+  });
+  mk("chart-pmi", {
+    tooltip:{ trigger:"axis" },
+    legend:{ data:["10Y 收益率","制造业 PMI"], bottom:0 },
+    grid:{ left:56, right:56, top:26, bottom:56 },
+    xAxis:{ type:"category", data:ms, boundaryGap:false },
+    yAxis:[{ type:"value", name:"10Y (%)", scale:true },{ type:"value", name:"PMI", scale:true }],
+    dataZoom:[{type:"inside"},{type:"slider", height:16, bottom:30}],
+    series:[
+      { name:"10Y 收益率", type:"line", data:ma.map(x=>x["10Y"]), showSymbol:false, lineStyle:{width:2, color:"#1565c0"} },
+      { name:"制造业 PMI", type:"line", yAxisIndex:1, data:ma.map(x=>x["制造业PMI"]), showSymbol:false, lineStyle:{width:1.5, color:"#2e7d32"},
+        markLine:{ silent:true, symbol:"none", data:[{yAxis:50, name:"荣枯线", lineStyle:{type:"dashed", color:"#999"}}] } }
+    ]
+  });
+  const tbl = document.getElementById("tbl-macro");
+  const meaning = { "CPI同比":"费雪效应：通胀上行带动名义利率", "PPI同比":"工业品价格与长端联动", "制造业PMI":"商业周期：景气度与利率同向" };
+  if (A["宏观统计"]) {
+    Object.entries(A["宏观统计"]).forEach(([win, st]) => {
+      ["CPI同比","PPI同比","制造业PMI"].forEach(k => {
+        const o = st[k] || {}; const reg = o["OLS"] || {};
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td>"+esc(win)+"</td><td>"+k+"</td><td>"+(reg.n || "—")+"</td><td>"+fmt(o["相关系数"],3)+
+          "</td><td>"+fmt(reg.b,4)+"</td><td>"+fmt(reg.t,2)+"</td><td>"+fmt(reg.r2,4)+"</td><td>"+(meaning[k]||"")+"</td>";
+        tbl.appendChild(tr);
+      });
+    });
+  }
+  const cpi = A["宏观统计"] && A["宏观统计"]["全样本"] && A["宏观统计"]["全样本"]["CPI同比"];
+  document.getElementById("macro-desc").textContent =
+    "宏观月度序列 " + ma[0]["月份"] + " — " + ma[ma.length-1]["月份"] + "（" + ma.length + " 个月）。" +
+    "全样本 10Y 与 CPI 同比相关系数 " + fmt(cpi && cpi["相关系数"],3) +
+    "、OLS 斜率 β=" + fmt(cpi && cpi["OLS"] && cpi["OLS"]["b"],4) +
+    "（t=" + fmt(cpi && cpi["OLS"] && cpi["OLS"]["t"],2) + "），名义利率与通胀同向，方向与费雪效应一致。";
+}
+
+// 5. 理论检验
+if (A["理论检验"]) {
+  const tbl = document.getElementById("tbl-theory");
+  A["理论检验"].forEach(t => {
+    const tr = document.createElement("tr");
+    const res = Object.entries(t["结果"]).map(([k,v]) => k+"="+v).join(" · ");
+    tr.innerHTML = "<td><b>"+esc(t["理论"])+"</b></td><td>"+esc(t["教材依据"])+"</td><td>"+esc(t["检验设计"])+
+      "</td><td><code>"+esc(res)+"</code></td><td>"+esc(t["判读"])+"</td>";
+    tbl.appendChild(tr);
+  });
+}
+
+// 6. 预测—验证与命中率
+if (A["预测循环"] && A["命中率报告"]) {
+  const rep = A["命中率报告"];
+  document.getElementById("forecast-cards").innerHTML =
+    '<div class="card"><div class="label">预测—验证循环</div><div class="value">'+rep["循环次数"]+' 次</div><div class="sub">十周滚动 · 每周 5 交易日</div></div>'+
+    '<div class="card"><div class="label">模型命中率</div><div class="value">'+fmt(rep["命中率%"],1)+'%</div><div class="sub">命中 '+rep["命中次数"]+' / '+rep["循环次数"]+' 次</div></div>'+
+    '<div class="card"><div class="label">朴素基准（始终预测平）</div><div class="value">'+fmt(rep["基准_始终预测平_命中率%"],1)+'%</div><div class="sub">模型'+(rep["命中率%"]<rep["基准_始终预测平_命中率%"]?"跑输":"跑赢")+'基准</div></div>'+
+    '<div class="card"><div class="label">平均绝对周变动</div><div class="value">'+fmt(rep["平均绝对变动bp"],1)+' bp</div><div class="sub">低利率窄幅震荡</div></div>';
+  document.getElementById("forecast-rule").textContent = rep["预测规则"] + "；" + rep["阈值定义"];
+  const tbl = document.getElementById("tbl-forecast");
+  A["预测循环"].forEach(f => {
+    const tr = document.createElement("tr");
+    const hitCls = f["命中布尔"] ? "pos" : "neg";
+    tr.innerHTML = "<td>"+f["周次"]+"</td><td>"+f["预测日"]+"</td><td>"+fmt(f["预测日10Y"],4)+"%</td><td>"+
+      fmt(f["利差分位%"],1)+"%</td><td>"+fmt(f["动量bp"],1)+"bp</td><td>"+fmt(f["回归偏离bp"],1)+"bp</td><td><b>"+f["预测"]+
+      "</b></td><td>"+f["验证日"]+"</td><td class='"+(f["实际变动bp"]>0?"pos":f["实际变动bp"]<0?"neg":"")+"'>"+
+      (f["实际变动bp"]>0?"+":"")+fmt(f["实际变动bp"],1)+"bp</td><td>"+f["实际"]+"</td><td class='"+hitCls+"'> "+f["命中"]+
+      " </td><td>"+esc(f["偏差归因"])+"</td>";
+    tbl.appendChild(tr);
+  });
+  document.getElementById("forecast-note").innerHTML =
+    "<b>结论与反思：</b>模型命中率 " + fmt(rep["命中率%"],1) + "%，低于「始终预测平」的基准 " +
+    fmt(rep["基准_始终预测平_命中率%"],1) + "%。原因是在低利率窄幅震荡区间，20 日动量频繁给出方向信号却在 ±5bp 阈值内反转，" +
+    "而均值回归项的 ±20bp 触发门槛过高（全期偏离多在 ±25bp 内）。<b>这是真实的反例而非隐藏</b>：" +
+    esc(rep["可证伪声明"]) + " 改进方向见 docs/weekly-log.md 的 W9–W10 反思。";
+}
+
+window.addEventListener("resize", () => charts.forEach(c => c.resize()));
+queryRange();
 </script>
 </body>
 </html>
