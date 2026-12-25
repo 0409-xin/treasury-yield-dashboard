@@ -24,13 +24,13 @@
   <div class="panel">
     <h2>仓库结构</h2>
 <pre class="tree">treasury-yield-dashboard/
-├── index.html                    数据页：快照卡片 + 期限结构曲线 + 利差走势 + 数据集概览
+├── index.html                    数据页（期末完整看板）：期限结构 + 多窗口分位 + 历史回溯 + 宏观驱动 + 理论检验 + 预测命中率
 ├── code.html                     代码页：本页，结构与脚本说明
 ├── readme.html                   README 页：使用说明与知识点依据
 ├── links.html                    链接页：访问路径、对标对象、发布步骤
 ├── package.html                  嵌套包页：分层目录与逐文件下载
 ├── evidence.html                 过程证据页：六类证据（附页）
-├── assets/style.css              站点样式（五页共用）
+├── assets/style.css              站点样式（六页共用）
 ├── scripts/
 │   ├── fetch_data.py             国债收益率抓取与清洗（零第三方依赖）
 │   ├── fetch_macro.py            宏观月度数据抓取（零第三方依赖）
@@ -48,21 +48,23 @@
 │   └── submission-links.md       提交清单四项汇总
 ├── CHANGELOG.md                  版本日志（v0.1.0 → v2.0.0）
 └── requirements.txt              依赖清单（标准库即可运行，无第三方依赖）</pre>
-    <p class="muted">6 个 HTML 页面 + 3 个零依赖脚本 + 2 个 CSV 数据集构成完整可运行项目；无构建步骤、无第三方 Python 包。</p>
+    <p class="muted">6 个 HTML 页面 + 3 个零依赖数据/分析脚本（另有 1 个发布辅助脚本）+ 2 个 CSV 数据集 + 3 个 JS 数据源构成完整可运行项目；无构建步骤、无第三方 Python 包。</p>
   </div>
 
   <div class="panel">
     <h2>运行与复现（三条命令）</h2>
 <pre># 1. 抓取并清洗最新数据（Python 3.8+，无需 pip install）
 python scripts/fetch_data.py
+python scripts/fetch_macro.py
 
-# 2. 直接打开看板（无需服务器）
+# 2. 重算分位、历史阶段、宏观回归、理论检验与 10 次预测命中率报告
+python scripts/analysis.py
+
+# 3. 直接打开看板（无需服务器）
 start index.html          # Windows
 # open index.html         # macOS
-
-# 3. 可选：本地起服务
-python -m http.server 8000   →   http://localhost:8000</pre>
-    <div class="ok">脚本输出（2026-12-25 实际运行）：<code>总记录 9375 行，共 19 页 → 已写入 china_treasury_yields.csv（6239 行）；最新日期 2026-10-27，10Y=2.0406%，利差=80.0bp</code></div>
+# 可选本地服务：python -m http.server 8000 → http://localhost:8000</pre>
+    <div class="ok">脚本输出（2026-12-25 实际运行）：<code>总记录 9417 行，共 19 页 → 已写入 china_treasury_yields.csv（6239 行）；最新日期 2026-12-24，10Y=1.948%，利差=82.8bp</code>；宏观 167 个月（2013-01 — 2026-11），分析报告见 <code>docs/forecast-report.md</code>。</div>
   </div>
 
   <div class="panel">
@@ -94,7 +96,7 @@ def fetch_page(page: int, ctx) -> dict:
     else:
         continue   # 早期缺失 1Y/10Y 的行不纳入数据集，避免空值污染分位数
     out.append(rec)</pre>
-    <p><b>为什么这样写：</b>1990 年代记录仅有部分期限，保留空值会让 <code>min/max</code> 与分位数失真（首次抓取时踩过，见 CHANGELOG v0.1.1）。因此以"1Y 与 10Y 同时存在"作为入样条件，样本由 9375 条降为 6197 条；清洗前后利差分位同为 18.2%，说明结论稳健。</p>
+    <p><b>为什么这样写：</b>1990 年代记录仅有部分期限，保留空值会让 <code>min/max</code> 与分位数失真（首次抓取时踩过，见 CHANGELOG v0.1.1）。因此以"1Y 与 10Y 同时存在"作为入样条件；首次清洗为 9375→6197 条（清洗前后利差分位同为 18.2%，结论稳健），期末刷新后为 9417→6239 条（利差 82.8bp，全样本 20.8% 分位）。</p>
   </div>
 
   <div class="panel">
@@ -142,6 +144,8 @@ with open(JS_OUT, "w", encoding="utf-8") as f:
       <tr><td>13</td><td>12-25</td><td>feat: 期末分析引擎 analysis.py——分位/历史/理论/10次预测与命中率（v1.2.0）</td><td>预测验证与理论检验</td></tr>
       <tr><td>14</td><td>12-25</td><td>feat: 看板升级 v2.0.0 七大模块——历史回溯、宏观联动、理论检验、预测命中率</td><td>期末完整版原型</td></tr>
       <tr><td>15</td><td>12-25</td><td>docs: 十周周记、自动命中率报告、对标差距弥补与版本日志</td><td>过程证据</td></tr>
+      <tr><td>16</td><td>12-25</td><td>docs: 周记补齐期末里程碑提交哈希，闭环证据链</td><td>过程证据</td></tr>
+      <tr><td>17</td><td>12-25</td><td>docs: 全站口径对齐 v2.0.0（文件清单、数据数值、提交记录同步）</td><td>期末复核</td></tr>
     </table>
     <p class="muted">提交粒度按"一个可验证的功能或文档"划分，每条写清改了什么，便于按记录回溯迭代过程；完整哈希见 <code>git log --oneline</code>。</p>
   </div>

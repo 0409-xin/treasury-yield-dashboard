@@ -25,24 +25,25 @@
     <h2>证据总览</h2>
     <table>
       <tr><th>提交要求</th><th>证据位置</th><th>可核查形式</th></tr>
-      <tr><td>课程知识点依据</td><td>本页 E1-1～E1-5 · <code>readme.html</code> 第四节</td><td>章/节 + 教材要点 + 项目用法，逐条对应</td></tr>
+      <tr><td>课程知识点依据</td><td>本页 E1-1～E1-6 · <code>readme.html</code> 第四节</td><td>章/节 + 教材要点 + 项目用法，逐条对应</td></tr>
       <tr><td>Skill / 工具使用记录</td><td>本页第二节 · <code>docs/process-evidence.md</code></td><td>含成功与失败记录、失败原因与替代方案</td></tr>
-      <tr><td>关键输入与输出</td><td>本页第三节 · <code>data/china_treasury_yields.csv</code></td><td>接口地址、字段映射、真实数值、复现命令</td></tr>
+      <tr><td>关键输入与输出</td><td>本页第三节 · <code>data/china_treasury_yields.csv</code>、<code>data/macro.csv</code></td><td>接口地址、字段映射、真实数值、复现命令</td></tr>
       <tr><td>版本修改说明</td><td><code>CHANGELOG.md</code> · <code>code.html</code> 提交记录</td><td>每次改动写"改了什么 + 为什么"</td></tr>
-      <tr><td>项目链接</td><td><a href="links.html">links.html</a> · <code>docs/submission-links.md</code></td><td>本地路径已就绪、GitHub/Pages 待填位</td></tr>
-      <tr><td>行业对标材料</td><td><code>docs/benchmark.md</code> · <a href="links.html">links.html</a> 第三、四节</td><td>4 个对象 + 5 维差距诊断 + 差异化定位</td></tr>
+      <tr><td>项目链接</td><td><a href="links.html">links.html</a> · <code>docs/submission-links.md</code></td><td>本地路径已就绪、GitHub / Pages 已上线</td></tr>
+      <tr><td>行业对标材料</td><td><code>docs/benchmark.md</code> · <a href="links.html">links.html</a> 第三、四节</td><td>4 个对象 + 6 维差距诊断 + 两项关键差距弥补进度</td></tr>
     </table>
   </div>
 
   <div class="panel">
-    <h2>一、课程知识点依据（E1-1～E1-5）</h2>
+    <h2>一、课程知识点依据（E1-1～E1-6）</h2>
     <table>
       <tr><th>编号</th><th>教材位置</th><th>要点</th><th>本项目用法</th><th>核验位置</th></tr>
       <tr><td>E1-1</td><td>第四章 第一节 资产需求</td><td>财富、预期收益、风险、流动性决定资产需求</td><td>解释 10Y 日间变动的方向（预期收益变化 → 需求曲线移动）</td><td>index.html 快照卡"较上一交易日"</td></tr>
       <tr><td>E1-2</td><td>第四章 第二节 债券供求</td><td>供给（发行）与需求（配置）共同决定均衡利率</td><td>把政府债供给节奏、配置盘需求作为利差解释变量</td><td>weekly-log 每周"依据"栏</td></tr>
-      <tr><td>E1-3</td><td>第四章 第三节 费雪效应</td><td>名义利率 ≈ 实际利率 + 预期通胀</td><td>v0.3 引入 CPI 同比，检验长端是否计入通胀预期</td><td>links.html 数据源第 4 条</td></tr>
-      <tr><td>E1-4</td><td>第五章 第三节 期限结构</td><td>预期理论、分割市场理论、流动性溢价理论</td><td>10Y−1Y 利差作形态代理，检验平坦化与增长预期的关系</td><td>index.html 利差图 + 分位卡</td></tr>
-      <tr><td>E1-5</td><td>第一章 1.5 节 数据实操</td><td>下载 10Y/1Y 数据、算均值与标准差</td><td>把课件手工 Excel 步骤自动化为日更脚本，扩展到 26 年</td><td>scripts/fetch_data.py</td></tr>
+      <tr><td>E1-3</td><td>第四章 第三节 费雪效应</td><td>名义利率 ≈ 实际利率 + 预期通胀</td><td>引入 CPI 同比做 OLS：β=0.3936，t=8.707</td><td>index.html 第四节 + docs/forecast-report.md</td></tr>
+      <tr><td>E1-4</td><td>第四章 第四节 商业周期</td><td>经济周期波动影响利率水平</td><td>引入制造业 PMI 做 OLS：β=0.1695，t=4.204</td><td>index.html 第四节 + docs/forecast-report.md</td></tr>
+      <tr><td>E1-5</td><td>第五章 第三节 期限结构</td><td>预期理论、分割市场理论、流动性溢价理论</td><td>10Y−1Y 利差作形态代理；预期理论 β=0.00813(t=4.67)、流动性溢价 t=179.31</td><td>index.html 第二、五节</td></tr>
+      <tr><td>E1-6</td><td>第一章 1.5 节 数据实操</td><td>下载 10Y/1Y 数据、算均值与标准差</td><td>把课件手工 Excel 步骤自动化为日更脚本，扩展到 26 年</td><td>scripts/fetch_data.py</td></tr>
     </table>
   </div>
 
@@ -53,9 +54,10 @@
       <tr><td>课件解析</td><td>python-pptx / python-docx</td><td>读取任务书与 8 章 PPT，提取知识点与项目方向</td><td><span class="badge">成功</span> 提取 8 份课件标题结构与任务书四部分要求</td></tr>
       <tr><td>文档产出</td><td>workbuddy-docx（doc-writer → doc-formatter → doc-converter）</td><td>生成期中方案 Word（封面 + 目录 + 页码）</td><td><span class="badge">成功</span> 预检与出门校验通过，18/18 标题绑定目录</td></tr>
       <tr><td>数据获取（首选）</td><td>AkShare <code>bond_china_yield</code></td><td>抓取中债国债收益率曲线</td><td><span class="badge fail">失败</span> 两次安装累计超 25 分钟（网络受限），放弃</td></tr>
-      <tr><td>数据获取（替代）</td><td>Python 标准库 urllib 直连东方财富接口</td><td>同源数据，19 页分页抓取</td><td><span class="badge">成功</span> 9375 条原始记录 → 6197 条有效样本</td></tr>
-      <tr><td>可视化</td><td>ECharts 5.5（CDN）</td><td>期限结构曲线、利差时序图</td><td><span class="badge">成功</span> 60 日多曲线叠加 + 缩放交互</td></tr>
-      <tr><td>过程管理</td><td>git（本地仓库）</td><td>版本留痕、按功能粒度提交</td><td><span class="badge">成功</span> 10 次提交，见 code.html</td></tr>
+      <tr><td>数据获取（替代）</td><td>Python 标准库 urllib 直连东方财富接口</td><td>同源数据，19 页分页抓取；另接 CPI/PPI/PMI/GDP 月度序列</td><td><span class="badge">成功</span> 9417 条原始记录 → 6239 条有效样本；宏观 167 个月</td></tr>
+      <tr><td>分析与报告</td><td>Python 标准库 `statistics` + 自写 OLS</td><td>多窗口分位、历史阶段、宏观回归、理论检验、10 次预测—验证</td><td><span class="badge">成功</span> 自动生成 `data/analysis.js` 与 `docs/forecast-report.md`</td></tr>
+      <tr><td>可视化</td><td>ECharts 5.5（CDN）</td><td>看板七大模块交互图表</td><td><span class="badge">成功</span> 60 日多曲线叠加、任意区间回溯、CPI/PMI 双轴图</td></tr>
+      <tr><td>过程管理</td><td>git + GitHub Pages</td><td>版本留痕、按功能粒度提交、公开在线访问</td><td><span class="badge">成功</span> 22 次提交，仓库与 Pages 已上线</td></tr>
     </table>
     <div class="note"><b>Skill 无法替代的个人判断（三条）：</b>① 期限口径选 1Y/2Y/5Y/10Y 而非含 30Y（接口覆盖不全，且教材讨论以 10Y−1Y 为主）；② 缺失值处理规则（以 1Y、10Y 同时存在为入样条件，而非插值）；③ 预测的方向与依据由本人给出并承担被打脸的结果。</div>
   </div>
@@ -67,18 +69,20 @@
       <tr><th>项目</th><th>内容</th></tr>
       <tr><td>接口</td><td><code>https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_WEB_TREASURYYIELD&amp;columns=ALL&amp;pageSize=500</code></td></tr>
       <tr><td>字段映射</td><td>EMM00588704→1Y，EMM00166462→2Y，EMM00166466→5Y，EMM00166469→10Y，SOLAR_DATE→日期</td></tr>
-      <tr><td>原始记录</td><td>9375 条（19 页）</td></tr>
+      <tr><td>原始记录</td><td>9417 条（19 页）；宏观 4 项指标月度序列（2013-01 — 2026-11，167 个月）</td></tr>
     </table>
     <h3>输出（截至 2026-12-24）</h3>
     <table>
       <tr><th>指标</th><th>数值</th></tr>
-      <tr><td>有效样本</td><td>6239 个交易日（2002-01-04 — 2026-10-27）</td></tr>
+      <tr><td>有效样本</td><td>6239 个交易日（2002-01-04 — 2026-12-24）</td></tr>
       <tr><td>最新曲线</td><td>1Y 1.1195% · 2Y 1.2752% · 5Y 1.5367% · 10Y 1.9480%</td></tr>
       <tr><td>10Y−1Y 利差</td><td>82.8bp，历史 20.8% 分位（近 5 年 46.6%、近 1 年 14.1%）</td></tr>
       <tr><td>利差分布</td><td>均值 115.7bp · 中位数 105.1bp · 最小 −175.8bp · 最大 650.8bp</td></tr>
-      <tr><td>10Y 分布</td><td>均值 3.72% · 最小 0.06% · 最大 10.54% · 当前 2.9% 分位</td></tr>
+      <tr><td>10Y 分布</td><td>均值 3.71% · 最小 0.06% · 最大 10.54% · 当前 2.2% 分位</td></tr>
+      <tr><td>1Y 分位</td><td>0.4%（绝对水平处历史极低位）</td></tr>
       <tr><td>倒挂记录</td><td>39 个交易日，集中于 2002-01-09 — 2005-02-23</td></tr>
-      <tr><td>复现命令</td><td><code>python scripts/fetch_data.py</code>（输出与上表一致）</td></tr>
+      <tr><td>预测—验证</td><td>10 次滚动循环，命中 5 次（50.0%），基准「始终预测平」70.0%</td></tr>
+      <tr><td>复现命令</td><td><code>python scripts/fetch_data.py &amp;&amp; python scripts/fetch_macro.py &amp;&amp; python scripts/analysis.py</code></td></tr>
     </table>
   </div>
 
@@ -94,7 +98,7 @@
       <tr><td>v1.0.0</td><td>全站重建、数据刷新、五份材料重出</td><td>期中提交版：内容口径统一、数值全部重算</td></tr>
       <tr><td>v1.1.0</td><td>多窗口分位数 + 宏观数据管道 fetch_macro.py</td><td>避免长期均值被极值拉动；接入国家统计局口径</td></tr>
       <tr><td>v1.2.0</td><td>历史回溯（任意区间 + 七阶段）+ 宏观驱动分析</td><td>实质弥补对标关键差距 ①②</td></tr>
-      <tr><td>v2.0.0</td><td>四项理论检验 + 10 次预测—验证 + 自动命中率报告</td><td>期末拟展示完整版；如实报告模型跑输基准</td></tr>
+      <tr><td>v2.0.0</td><td>四项理论检验 + 10 次预测—验证 + 自动命中率报告 + 十周周记；期末全站口径复核</td><td>期末拟展示完整版；如实报告模型跑输基准，消除期中文案残留</td></tr>
     </table>
   </div>
 
@@ -113,7 +117,8 @@
     <ul>
       <li><b>什么能推翻当前判断：</b>若后续数据出现 10Y 快速上行而 1Y 不动（利差回到 120bp 以上历史中位），则"曲线偏平坦、长端定价偏弱预期"的判断需要改写。</li>
       <li><b>样本边界：</b>结论仅基于 2002 年以来 6239 个交易日；1990 年代数据因期限缺失未纳入，不能用于跨周期比较。</li>
-      <li><b>未完成事项（期末如实留白）：</b>GitHub 仓库与 Pages 已上线（<a href="https://0409-xin.github.io/treasury-yield-dashboard/" target="_blank">在线看板</a>）；10 次预测—验证已闭环但<b>模型命中率 50.0% 跑输「始终预测平」基准 70.0%</b>，规则需改进；30Y/国开债期限、GitHub Actions 定时更新、宏观状态变量自适应阈值尚未实现。</li>
+      <li><b>已上线：</b>GitHub 仓库与 Pages 均已发布（<a href="https://0409-xin.github.io/treasury-yield-dashboard/" target="_blank">在线看板</a>）。</li>
+      <li><b>未完成事项（期末如实留白）：</b>10 次预测—验证已闭环但<b>模型命中率 50.0% 跑输「始终预测平」基准 70.0%</b>，规则需改进；30Y/国开债期限、GitHub Actions 定时更新、宏观状态变量自适应阈值尚未实现。</li>
       <li><b>数据风险：</b>第三方接口若变更字段或限流，脚本会失败；备用方案为中国货币网/中债官网手动导出 CSV。</li>
     </ul>
     <div class="note">本节存在的意义：任务书要求说明"哪些证据可能推翻当前判断"。把边界写清，比把结论说满更接近真实研究。</div>

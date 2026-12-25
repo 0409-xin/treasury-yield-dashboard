@@ -27,7 +27,7 @@
       <tr><th>类型</th><th>地址 / 路径</th><th>状态</th></tr>
       <tr><td>本地仓库</td><td><code>C:\Users\lenovo\WorkBuddy\2026-10-27-10-44-14\treasury-yield-dashboard</code></td><td><span class="badge">已就绪</span></td></tr>
       <tr><td>看板（数据页）</td><td>项目根目录 <code>index.html</code>，双击即可打开</td><td><span class="badge">已就绪</span></td></tr>
-      <tr><td>数据集</td><td><code>data/china_treasury_yields.csv</code>（6239 行）</td><td><span class="badge">已就绪</span></td></tr>
+      <tr><td>数据集</td><td><code>data/china_treasury_yields.csv</code>（6239 行）、<code>data/macro.csv</code>（167 个月）、<code>data/data.js / macro.js / analysis.js</code></td><td><span class="badge">已就绪</span></td></tr>
       <tr><td>GitHub 仓库</td><td><a href="https://github.com/0409-xin/treasury-yield-dashboard" target="_blank"><code>https://github.com/0409-xin/treasury-yield-dashboard</code></a></td><td><span class="badge">已上线</span></td></tr>
       <tr><td>网站链接（GitHub Pages）</td><td><a href="https://0409-xin.github.io/treasury-yield-dashboard/" target="_blank"><code>https://0409-xin.github.io/treasury-yield-dashboard/</code></a></td><td><span class="badge">已上线</span></td></tr>
       <tr><td>过程证据页</td><td><a href="evidence.html">evidence.html</a></td><td><span class="badge">已就绪</span></td></tr>
@@ -43,7 +43,7 @@
       <li>已开启 Pages：<code>Deploy from a branch → main / (root)</code>。</li>
       <li>在线地址：<a href="https://0409-xin.github.io/treasury-yield-dashboard/" target="_blank"><code>https://0409-xin.github.io/treasury-yield-dashboard/</code></a>，六个页面可互相跳转。</li>
     </ol>
-    <p class="muted">注意：仓库需包含 <code>data/data.js</code>（已随仓库提交），否则 Pages 上图表无数据；若想每日自动更新，可加 GitHub Actions 定时跑 <code>fetch_data.py</code> 并提交（v0.4 计划）。</p>
+    <p class="muted">注意：仓库需包含 <code>data/data.js</code>、<code>data/macro.js</code>、<code>data/analysis.js</code>（均已随仓库提交），否则 Pages 上图表无数据；GitHub Actions 定时更新尚未实现，列为期末如实留白。</p>
   </div>
 
   <div class="panel">
@@ -62,12 +62,14 @@
     <table>
       <tr><th>维度</th><th>对标水平</th><th>本项目现状</th><th>差距性质</th><th>优先级</th></tr>
       <tr><td>数据权威性</td><td>中债官方估值，全品种逐日</td><td>第三方接口，4 个期限，日频</td><td>不可弥补（无授权），靠注明口径与来源降低风险</td><td>中</td></tr>
-      <tr><td>数据广度</td><td>全曲线（0.1Y–50Y）+ 各类债券</td><td>1Y/2Y/5Y/10Y</td><td>可弥补，接入更多期限即可</td><td>低</td></tr>
-      <tr><td>分析深度</td><td>卖方团队：宏观—政策—供需全链条</td><td>教材框架下的可解释判读</td><td>不可比，改为"教学可解释性"差异化</td><td>—</td></tr>
-      <tr><td>交互与教学</td><td>专业终端，指标密集、上手成本高</td><td>形态判读 + 分位数 + 一句话结论</td><td><b>本项目优势</b>：面向初学者</td><td>高（继续强化）</td></tr>
+      <tr><td>数据广度</td><td>全曲线（0.1Y–50Y）+ 各类债券</td><td>1Y/2Y/5Y/10Y + CPI/PPI/PMI/GDP 月度序列</td><td>期限仍可扩充；宏观联动维度已补齐</td><td>低</td></tr>
+      <tr><td>历史回溯</td><td>全历史逐日曲线与自定义区间</td><td>期末已支持 2002 年起任意区间 + 七个关键阶段复盘</td><td><b>差距①已实质弥补</b>（期中仅近 60 日）</td><td>已关闭</td></tr>
+      <tr><td>宏观联动分析</td><td>卖方月报：通胀、景气与利率联动</td><td>期末已接入 CPI/PMI 双轴图 + 相关性与 OLS 检验</td><td><b>差距②已实质弥补</b>（期中仅纯收益率）</td><td>已关闭</td></tr>
+      <tr><td>分析深度</td><td>卖方团队：宏观—政策—供需全链条</td><td>教材框架下的四项理论检验 + 可解释判读</td><td>不可比，改为"教学可解释性"差异化</td><td>—</td></tr>
+      <tr><td>交互与教学</td><td>专业终端，指标密集、上手成本高</td><td>七大模块：形态判读 + 分位数 + 一句话结论</td><td><b>本项目优势</b>：面向初学者</td><td>高（继续强化）</td></tr>
       <tr><td>过程透明</td><td>不公开方法与数据管道</td><td>脚本、数据、版本、预测记录全部公开</td><td><b>本项目优势</b>：可复现、可检验</td><td>高（继续强化）</td></tr>
     </table>
-    <div class="ok"><b>差异化定位：</b>不比权威、不比广度、不比深度，比"一个学生能不能看懂并用它自己下结论"。因此优先做三件事：① 每张图配一句人话结论；② 分位数标注替代绝对值判断；③ 每周公开一次预测并接受打脸。</div>
+    <div class="ok"><b>差异化定位：</b>不比权威、不比广度、不比深度，比"一个学生能不能看懂并用它自己下结论"。因此优先做三件事：① 每张图配一句人话结论；② 分位数标注替代绝对值判断；③ 每周公开一次预测并接受打脸。两项关键差距（历史回溯、宏观联动）已在期末版实质弥补，详见 <code>docs/benchmark.md</code>。</div>
   </div>
 
   <div class="panel">
@@ -75,8 +77,8 @@
     <ul>
       <li>本项目接口：<code>https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_WEB_TREASURYYIELD</code></li>
       <li>权威核对：<a href="https://yield.chinabond.com.cn" target="_blank">中国债券信息网 · 收益率曲线</a></li>
-      <li>货币市场参照：<a href="https://www.chinamoney.com.cn" target="_blank">中国货币网</a>（DR007、SHIBOR，v0.2 计划接入）</li>
-      <li>通胀数据（费雪效应检验用）：<a href="https://data.stats.gov.cn" target="_blank">国家统计局</a> CPI 月度同比</li>
+      <li>货币市场参照：<a href="https://www.chinamoney.com.cn" target="_blank">中国货币网</a>（DR007、SHIBOR，本版未接入，列为后续扩展）</li>
+      <li>宏观数据（费雪效应与商业周期检验用）：<a href="https://data.stats.gov.cn" target="_blank">国家统计局</a> CPI/PPI 同比、制造业 PMI、GDP 累计同比（通过东方财富宏观接口抓取，2013-01 起 167 个月）</li>
     </ul>
   </div>
 

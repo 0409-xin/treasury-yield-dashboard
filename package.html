@@ -28,7 +28,7 @@
       <tr><th>序</th><th>部分</th><th>包含文件</th></tr>
       <tr>
         <td>1</td><td><b>代码</b></td>
-        <td><a href="scripts/fetch_data.py" download>fetch_data.py</a>（国债抓取）· <a href="scripts/fetch_macro.py" download>fetch_macro.py</a>（宏观抓取）· <a href="scripts/analysis.py" download>analysis.py</a>（分析引擎）· <a href="assets/style.css" download>style.css</a>（样式）</td>
+        <td><a href="scripts/fetch_data.py" download>fetch_data.py</a>（国债抓取）· <a href="scripts/fetch_macro.py" download>fetch_macro.py</a>（宏观抓取）· <a href="scripts/analysis.py" download>analysis.py</a>（分析引擎）· <a href="scripts/publish.py" download>publish.py</a>（发布辅助）· <a href="assets/style.css" download>style.css</a>（样式）</td>
       </tr>
       <tr>
         <td>2</td><td><b>README</b></td>
@@ -44,58 +44,60 @@
       </tr>
       <tr>
         <td>5</td><td><b>嵌套包</b></td>
-        <td>完整项目目录（含上述四项 + 页面 + 过程文档），结构见下节</td>
+        <td>完整项目目录（含上述四项副本 + 六个页面 + 过程文档），结构见下节</td>
       </tr>
     </table>
-    <div class="note">提交方式：01–04 各自单独一份（每份只含该部分内容）；05 为嵌套目录，内含前四项与全部页面、文档，适合"只交一份"时使用。</div>
+    <div class="note">提交方式：01–04 各自单独一份（每份只含该部分内容）；05 为嵌套目录，内含前四项与全部页面、过程文档，适合"只交一份"时使用。全程无压缩包，双击即可打开。</div>
   </div>
 
   <div class="panel">
-    <h2>二、嵌套包目录结构（05）</h2>
+    <h2>二、嵌套包目录结构（05-嵌套包，共 44 个文件）</h2>
 <pre class="tree">05-嵌套包/
-├── index.html            数据页（快照卡 + 曲线 + 利差 + 概览）
-├── code.html             代码页
-├── readme.html           README 页
-├── links.html            链接页
-├── package.html          本页（嵌套包说明）
-├── evidence.html         过程证据页
-├── assets/style.css      六页共用样式
-├── data/                 china_treasury_yields.csv、data.js
-├── scripts/              fetch_data.py
-├── docs/                 benchmark.md、weekly-log.md、process-evidence.md、submission-links.md
-├── 01-代码/              fetch_data.py、style.css、使用说明.txt
-├── 02-README/            README.md、readme.html、使用说明.txt
-├── 03-数据/              china_treasury_yields.csv、data.js、字段说明.txt
-├── 04-链接/              links.html、submission-links.md、使用说明.txt
-├── 05-嵌套包说明/        PACKAGE.md、文件清单.txt
-├── CHANGELOG.md          版本日志
-├── README.md             项目说明
-├── requirements.txt      依赖清单（无第三方依赖）
-└── 使用说明.txt          本包怎么用</pre>
-    <p><b>为什么页面放根目录、不放进 06-页面/：</b>页面用相对路径引用 <code>assets/style.css</code> 与 <code>data/data.js</code>，放进子目录就会断链或要复制一份资源。页面与 assets、data、scripts 同级，双击即可用；01–04 子目录是为"单独抽一份提交"准备的副本。</p>
+├── index.html                看板主页面（期末七大模块）
+├── code.html                 代码页
+├── readme.html               README 页
+├── links.html                链接页
+├── package.html              本页（嵌套包说明）
+├── evidence.html             过程证据页
+├── README.md                 项目说明（v2.0.0）
+├── CHANGELOG.md              版本日志（v0.1.0 → v2.0.0）
+├── requirements.txt          依赖清单（无第三方依赖）
+├── PACKAGE.md                嵌套包文件清单
+├── 使用说明.txt              本包怎么用
+├── assets/style.css          六页共用样式
+├── scripts/                  fetch_data.py、fetch_macro.py、analysis.py、publish.py
+├── data/                     china_treasury_yields.csv、macro.csv、data.js、macro.js、analysis.js
+├── docs/                     benchmark.md、weekly-log.md、forecast-report.md、
+│                             process-evidence.md、submission-links.md
+├── 01-代码/                  fetch_data.py、fetch_macro.py、analysis.py、publish.py、style.css、使用说明.txt
+├── 02-README/                README.md、readme.html、使用说明.txt
+├── 03-数据/                  china_treasury_yields.csv、macro.csv、data.js、macro.js、analysis.js、字段说明.txt
+└── 04-链接/                  links.html、submission-links.md、使用说明.txt</pre>
+    <p><b>为什么页面放根目录、不放进 06-页面/：</b>页面用相对路径引用 <code>assets/style.css</code>、<code>data/data.js</code>、<code>data/macro.js</code> 与 <code>data/analysis.js</code>，放进子目录就会断链或要复制一份资源。页面与 assets、data、scripts 同级，双击即可用；01–04 子目录是为"单独抽一份提交"准备的副本。</p>
   </div>
 
   <div class="panel">
-    <h2>三、文件清单（共 32 个文件）</h2>
+    <h2>三、文件清单（按用途）</h2>
     <table>
       <tr><th>目录</th><th>文件</th><th>用途</th></tr>
       <tr><td>根</td><td>index.html / code.html / readme.html / links.html / package.html / evidence.html</td><td>五个独立页面 + 证据附页</td></tr>
-      <tr><td>根</td><td>README.md / CHANGELOG.md / requirements.txt</td><td>说明、版本日志、依赖</td></tr>
+      <tr><td>根</td><td>README.md / CHANGELOG.md / requirements.txt / PACKAGE.md / 使用说明.txt</td><td>说明、版本日志、依赖、清单</td></tr>
       <tr><td>assets</td><td>style.css</td><td>六页共用样式</td></tr>
-      <tr><td>scripts</td><td>fetch_data.py</td><td>数据抓取与清洗（零依赖）</td></tr>
-      <tr><td>data</td><td>china_treasury_yields.csv / data.js</td><td>数据集与看板数据源</td></tr>
-      <tr><td>docs</td><td>benchmark.md / weekly-log.md / process-evidence.md / submission-links.md</td><td>对标、周报、证据、提交清单</td></tr>
+      <tr><td>scripts</td><td>fetch_data.py / fetch_macro.py / analysis.py / publish.py</td><td>国债抓取、宏观抓取、期末分析引擎、发布辅助（零第三方依赖）</td></tr>
+      <tr><td>data</td><td>china_treasury_yields.csv / macro.csv / data.js / macro.js / analysis.js</td><td>国债 6239 日、宏观 167 月、看板与报告数据源</td></tr>
+      <tr><td>docs</td><td>benchmark.md / weekly-log.md / forecast-report.md / process-evidence.md / submission-links.md</td><td>对标、十周周记、命中率报告、过程证据、提交清单</td></tr>
+      <tr><td>01–04</td><td>对应四部分的独立副本与使用/字段说明</td><td>可单独抽取任一目录提交</td></tr>
     </table>
   </div>
 
   <div class="panel">
     <h2>四、拿到包后怎么用</h2>
     <ol>
-      <li>解压（或直接打开目录）→ 双击 <code>index.html</code>，先看数据是否正常显示；</li>
-      <li>运行 <code>python scripts/fetch_data.py</code>，确认能抓到最新一天并覆盖 CSV；</li>
+      <li>直接打开目录 → 双击 <code>index.html</code>，确认七大模块图表与数值正常显示；</li>
+      <li>依次运行 <code>python scripts/fetch_data.py</code>、<code>python scripts/fetch_macro.py</code>、<code>python scripts/analysis.py</code>，确认能刷新数据并重新生成 <code>docs/forecast-report.md</code>；</li>
       <li>对照 <code>docs/process-evidence.md</code> 六类证据逐条核验（知识点、工具、输入输出、版本、链接、对标）；</li>
-      <li>对照 <code>docs/benchmark.md</code> 看差距诊断是否成立；</li>
-      <li>看 <code>docs/weekly-log.md</code> 的预测记录，用最新数据判断上周判断对错。</li>
+      <li>对照 <code>docs/benchmark.md</code> 与 <code>docs/weekly-log.md</code> 核验两项关键差距弥补与十周迭代；</li>
+      <li>查 <code>docs/forecast-report.md</code> 的 10 次预测—验证记录，用最新数据判断下次规则是否应被推翻。</li>
     </ol>
   </div>
 
