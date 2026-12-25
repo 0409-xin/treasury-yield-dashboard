@@ -103,8 +103,8 @@ python scripts/fetch_data.py
 | 看板           | `index.html`（双击打开）                                                       | ✅ 已就绪 |
 | 数据集          | `data/china_treasury_yields.csv`                                         | ✅ 已就绪 |
 | 过程证据页        | `evidence.html`                                                          | ✅ 已就绪 |
-| GitHub 仓库    | `https://github.com/<用户名>/treasury-yield-dashboard`                      | ⏳ 待推送 |
-| GitHub Pages | `https://<用户名>.github.io/treasury-yield-dashboard/`                      | ⏳ 待开启 |
+| GitHub 仓库    | `https://github.com/0409-xin/treasury-yield-dashboard`                      | ⏳ 已上线 |
+| GitHub Pages | `https://0409-xin.github.io/treasury-yield-dashboard/`                      | ⏳ 已上线 |
 
 推送步骤见 `links.html` 第二节（四步）。
 

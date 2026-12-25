@@ -7,21 +7,19 @@
 
 | 类型 | 地址 | 状态 |
 |---|---|---|
-| 本地仓库 | `C:\Users\lenovo\WorkBuddy\2026-10-27-10-44-14\treasury-yield-dashboard` | ✅ 已就绪（git 已初始化，10 次提交） |
-| GitHub 仓库 | `https://github.com/<用户名>/treasury-yield-dashboard` | ⏳ 待推送（步骤见下） |
-| 网站链接（Pages） | `https://<用户名>.github.io/treasury-yield-dashboard/` | ⏳ 待开启 |
+| 本地仓库 | `C:\Users\lenovo\WorkBuddy\2026-10-27-10-44-14\treasury-yield-dashboard` | ✅ 已就绪（git 已初始化，过程提交完整） |
+| GitHub 仓库 | `https://github.com/0409-xin/treasury-yield-dashboard` | ✅ 已上线（公开仓库） |
+| 网站链接（Pages） | `https://0409-xin.github.io/treasury-yield-dashboard/` | ✅ 已上线（main / root） |
 | 本地看板 | 项目根目录 `index.html`，双击打开 | ✅ 已就绪 |
 | 数据存放路径 | `data/china_treasury_yields.csv`（6197 行）、`data/data.js` | ✅ 已就绪 |
 | 在线文档 | 本仓库 `README.md` / `readme.html` / `docs/*.md` | ✅ 已就绪 |
 | 过程证据页 | `evidence.html` | ✅ 已就绪 |
 
-**推送三步**
+**实际发布记录（已完成）**
 
-```bash
-git remote add origin https://github.com/<用户名>/treasury-yield-dashboard.git
-git push -u origin main
-# 然后 Settings → Pages → Deploy from a branch → main / (root) → Save
-```
+1. 通过 GitHub Desktop 登录授权创建公开仓库 `0409-xin/treasury-yield-dashboard`；
+2. 配置 `origin` 并 `git push -u origin main`，保留全部过程提交；
+3. 开启 Pages（Deploy from a branch → main / (root)），在线地址 `https://0409-xin.github.io/treasury-yield-dashboard/`。
 
 ## 2. 项目原型（可运行、可访问、可复现的最小成果）
 
@@ -33,7 +31,7 @@ python scripts/fetch_data.py     # 零第三方依赖，Python 3.8+
 
 输出：`9375 条原始记录 → 6197 条有效样本；最新 2026-10-27，10Y=2.0406%，利差=80.0bp`
 
-**可访问**：`index.html` 五个页面（代码/README/数据/链接/嵌套包），双击即用；发布后为 Pages 链接。
+**可访问**：在线 `https://0409-xin.github.io/treasury-yield-dashboard/`（六个页面），或本地双击 `index.html`，无需服务器。
 
 **可复现**：脚本 + 数据集 + 样式全部入库，clone 后无需任何配置即可重跑；`requirements.txt` 中无第三方依赖。
 
@@ -57,7 +55,7 @@ python scripts/fetch_data.py     # 零第三方依赖，Python 3.8+
 | 类型 | 文件 | 内容 |
 |---|---|---|
 | 版本日志 | `CHANGELOG.md` | v0.1.0 → v1.0.0 每次改动与动机 |
-| 提交记录 | `git log --oneline`（10 条），摘要见 `code.html` | 按功能粒度提交，说明写"改了什么" |
+| 提交记录 | `git log --oneline`（完整提交历史），摘要见 `code.html` | 按功能粒度提交，说明写"改了什么" |
 | 操作说明 | `README.md` / `readme.html` | 快速开始、数据字典、清洗规则、边界 |
 | 项目周报 | `docs/weekly-log.md` | Week 1 完整记录 + 预测 #1 + 反思；含每周模板 |
 | 过程证据 | `docs/process-evidence.md` / `evidence.html` | 六类证据 + 可证伪声明 |
@@ -79,5 +77,5 @@ python scripts/fetch_data.py     # 零第三方依赖，Python 3.8+
 - [x] CHANGELOG 与 git 提交记录一致
 - [x] 周报含至少 1 次预测并写明验证方式
 - [x] 对标材料含链接与差距诊断
-- [ ] GitHub 仓库链接（待填）
-- [ ] Pages 网站链接（待填）
+- [x] GitHub 仓库链接（已上线）
+- [x] Pages 网站链接（已上线）

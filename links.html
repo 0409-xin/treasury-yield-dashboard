@@ -28,20 +28,20 @@
       <tr><td>本地仓库</td><td><code>C:\Users\lenovo\WorkBuddy\2026-10-27-10-44-14\treasury-yield-dashboard</code></td><td><span class="badge">已就绪</span></td></tr>
       <tr><td>看板（数据页）</td><td>项目根目录 <code>index.html</code>，双击即可打开</td><td><span class="badge">已就绪</span></td></tr>
       <tr><td>数据集</td><td><code>data/china_treasury_yields.csv</code>（6197 行）</td><td><span class="badge">已就绪</span></td></tr>
-      <tr><td>GitHub 仓库</td><td><code>https://github.com/&lt;你的用户名&gt;/treasury-yield-dashboard</code></td><td><span class="badge info">待推送</span></td></tr>
-      <tr><td>网站链接（GitHub Pages）</td><td><code>https://&lt;你的用户名&gt;.github.io/treasury-yield-dashboard/</code></td><td><span class="badge info">待开启</span></td></tr>
+      <tr><td>GitHub 仓库</td><td><a href="https://github.com/0409-xin/treasury-yield-dashboard" target="_blank"><code>https://github.com/0409-xin/treasury-yield-dashboard</code></a></td><td><span class="badge">已上线</span></td></tr>
+      <tr><td>网站链接（GitHub Pages）</td><td><a href="https://0409-xin.github.io/treasury-yield-dashboard/" target="_blank"><code>https://0409-xin.github.io/treasury-yield-dashboard/</code></a></td><td><span class="badge">已上线</span></td></tr>
       <tr><td>过程证据页</td><td><a href="evidence.html">evidence.html</a></td><td><span class="badge">已就绪</span></td></tr>
     </table>
-    <div class="note">提交时把 GitHub 仓库与 Pages 两个链接填入上表，并在 README 顶部同步；本地已在 git 管理下，历史提交完整保留。</div>
+    <div class="note">仓库与 Pages 均已发布；本页及其余五个页面均可在上述在线地址直接访问，历史提交完整保留在 GitHub 仓库中。</div>
   </div>
 
   <div class="panel">
-    <h2>二、发布到 GitHub Pages（四步）</h2>
+    <h2>二、发布记录（已完成）</h2>
     <ol>
-      <li>在 GitHub 新建空仓库 <code>treasury-yield-dashboard</code>（Public，不要勾选 README）。</li>
-      <li>在项目目录执行：<br><code>git remote add origin https://github.com/&lt;用户名&gt;/treasury-yield-dashboard.git</code><br><code>git push -u origin main</code></li>
-      <li>仓库 Settings → Pages → Source 选 <code>Deploy from a branch</code>，分支选 <code>main</code>、目录选 <code>/ (root)</code>，保存。</li>
-      <li>等待约 1 分钟，访问 <code>https://&lt;用户名&gt;.github.io/treasury-yield-dashboard/</code>，五个页面可互相跳转即成功。</li>
+      <li>已通过 GitHub Desktop 授权创建公开仓库 <code>0409-xin/treasury-yield-dashboard</code>。</li>
+      <li>已执行 <code>git remote add origin https://github.com/0409-xin/treasury-yield-dashboard.git</code> 与 <code>git push -u origin main</code>，过程提交全部保留。</li>
+      <li>已开启 Pages：<code>Deploy from a branch → main / (root)</code>。</li>
+      <li>在线地址：<a href="https://0409-xin.github.io/treasury-yield-dashboard/" target="_blank"><code>https://0409-xin.github.io/treasury-yield-dashboard/</code></a>，六个页面可互相跳转。</li>
     </ol>
     <p class="muted">注意：仓库需包含 <code>data/data.js</code>（已随仓库提交），否则 Pages 上图表无数据；若想每日自动更新，可加 GitHub Actions 定时跑 <code>fetch_data.py</code> 并提交（v0.4 计划）。</p>
   </div>

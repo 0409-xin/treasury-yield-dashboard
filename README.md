@@ -10,8 +10,8 @@
 
 | 用途 | 地址 |
 |---|---|
-| 看板（数据页） | 本地 `index.html`，双击打开；发布后填 `https://<用户名>.github.io/treasury-yield-dashboard/` |
-| 仓库 | `https://github.com/<用户名>/treasury-yield-dashboard`（待推送） |
+| 看板（数据页） | `https://0409-xin.github.io/treasury-yield-dashboard/`（在线）；本地双击 `index.html` |
+| 仓库 | `https://github.com/0409-xin/treasury-yield-dashboard`（公开，含完整提交历史） |
 | 数据集 | `data/china_treasury_yields.csv` |
 | 过程证据 | `evidence.html` / `docs/process-evidence.md` |
 
